@@ -14,4 +14,5 @@
 ## 常改的資料（在 index.html 內搜尋取代即可）
 - 電話：`0966-569693`、`+886966569693`
 - 官方 LINE：`@no.5_jin`、`https://lin.ee/o1Zyps0`
-- 個人 LINE ID：`gwagwa0426`（加好友連結 `https://line.me/ti/p/vgmJEgPkr8`）
+- 阿金個人 LINE ID：`gwagwa0426`（加好友連結 `https://line.me/ti/p/vgmJEgPkr8`）
+- 特助阿駿：電話 `0966-259693`／`+886966259693`，LINE ID `no5club`（`assets/jun.vcf` 為阿駿的聯絡人檔）
