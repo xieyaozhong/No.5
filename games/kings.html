@@ -48,13 +48,18 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 8px;padding-top:max(14px,env(safe-area-inset-top))}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
 .brand img{width:32px;height:auto;flex:none}
-.brand b{display:block;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.18em;color:var(--cream);line-height:1.25;white-space:nowrap}
-.brand small{display:block;font-family:var(--latin);font-size:11px;font-weight:600;letter-spacing:.32em;color:var(--gold);line-height:1.3;text-transform:uppercase;white-space:nowrap}
-.tools{display:flex;gap:8px;flex:none}
-.ib{width:42px;height:42px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px;transition:background .3s}
+.brand>div{min-width:0}
+.brand b{display:block;overflow:hidden;text-overflow:ellipsis;font-family:var(--serif);font-weight:700;font-size:clamp(16px,5vw,20px);letter-spacing:.18em;color:var(--cream);line-height:1.25;white-space:nowrap}
+.brand small{display:block;font-family:var(--latin);font-size:11px;font-weight:600;letter-spacing:.32em;color:var(--gold);line-height:1.3;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:390px){.brand small{letter-spacing:.18em}.brand b{letter-spacing:.12em}}
+.tools{display:flex;gap:6px;flex:none}
+.ib{position:relative;width:40px;height:40px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px;transition:background .3s}
 .ib:active{background:rgba(216,185,130,.12)}
 .ib.off{color:var(--dim)}
-.stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:8px 0 14px}
+.stage{flex:1;display:flex;flex-direction:column;padding:8px 0 14px}
+.local,.online,.ogame{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.online{justify-content:flex-start;gap:14px}
+.ogame{gap:16px}
 .foot{text-align:center;font-size:11px;letter-spacing:.18em;color:var(--dim);padding-top:6px;line-height:1.8}
 
 .eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--latin);font-size:12.5px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
@@ -113,6 +118,70 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .gate-box a{display:block;margin-top:14px;font-size:14px;color:var(--muted);letter-spacing:.14em}
 .gate-box small{display:block;margin-top:22px;color:var(--dim);font-size:12px;letter-spacing:.18em}
 
+input{-webkit-user-select:text;user-select:text;font:inherit}
+.btn-dare{background:linear-gradient(105deg,#7a2a1c,#e0775a 55%,#b9452f);color:#fff5ec;box-shadow:0 14px 34px -14px rgba(224,119,90,.55)}
+/* net button */
+.ib .nb{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:#1a140c;font:600 11px/18px var(--sans);text-align:center}
+.ib.on{background:rgba(216,185,130,.16);border-color:var(--gold)}
+.ib.busy{animation:netPulse 1.2s ease-in-out infinite}
+@keyframes netPulse{50%{border-color:rgba(216,185,130,.1)}}
+/* player strip */
+.pstrip{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:4px 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pstrip::-webkit-scrollbar{display:none}
+.rc{flex:none;display:flex;align-items:center;gap:6px;height:52px;padding:0 12px;border:1px solid var(--line2);border-radius:14px;font-family:var(--latin);font-size:17px;font-weight:600;letter-spacing:.12em;color:var(--gold)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5bbf7a;box-shadow:0 0 8px rgba(91,191,122,.7)}
+.dot.bad{background:#d8873b;box-shadow:0 0 8px rgba(216,135,59,.7);animation:netPulse 1s infinite}
+.pc{flex:none;display:flex;align-items:center;gap:8px;height:52px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:14px;background:rgba(20,17,13,.6);transition:border-color .3s,background .3s,opacity .3s}
+.pc span{font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--cream);max-width:6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
+.pc.me{border-color:var(--line2)}
+.pc.turn{border-color:var(--gold);background:linear-gradient(160deg,rgba(216,185,130,.22),rgba(20,17,13,.6));box-shadow:0 0 0 1px rgba(216,185,130,.4),0 8px 22px -10px rgba(216,185,130,.6)}
+.pc.off{opacity:.45}
+.av{position:relative;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--serif);font-style:normal;color:#fff6e6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.av s{position:absolute;top:-8px;right:-6px;text-decoration:none;font-size:13px;color:var(--gold);text-shadow:0 1px 3px #000}
+.owait{text-align:center;color:var(--muted);font-family:var(--serif);letter-spacing:.2em;padding:40px 0}
+.ostat{text-align:center;font-family:var(--serif);font-size:16px;letter-spacing:.14em;color:var(--muted);line-height:1.7}
+.ostat b{color:var(--cream);font-weight:700}
+.ostat.mine{color:var(--gold);font-weight:700;font-size:18px}
+.oskip{margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--line2);font-size:12.5px;color:var(--gold);vertical-align:2px}
+/* lobby */
+.lob{display:flex;flex-direction:column;gap:14px}
+.lob-lead{color:var(--muted);font-size:14.5px;text-align:center}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld span{font-size:13px;letter-spacing:.2em;color:var(--muted)}
+.fld input,.lob-join input{height:52px;border-radius:14px;border:1px solid var(--line2);background:#0f0d0a;color:var(--cream);padding:0 16px;font-size:18px;letter-spacing:.06em;outline:none}
+.fld input:focus,.lob-join input:focus{border-color:var(--gold)}
+.lob-join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.lob-join input{min-width:0;width:100%}
+.is-online .toast{top:max(136px,calc(env(safe-area-inset-top) + 128px))}
+.lob-join input{font-family:var(--latin);font-size:26px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.lob-or{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.2em;color:var(--dim)}
+.lob-or::before,.lob-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.lob-note{font-size:12px;color:var(--dim);text-align:center;line-height:1.7}
+.lob-code{display:flex;align-items:baseline;justify-content:center;gap:12px}
+.lob-code small{font-size:13px;letter-spacing:.3em;color:var(--muted)}
+.lob-code b{font-family:var(--latin);font-size:46px;font-weight:600;letter-spacing:.2em;color:var(--gold);line-height:1}
+.lob-qr{width:min(64vw,230px);margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--gold-d),0 0 0 6px #14110e,0 0 0 7px var(--line2)}
+.lob-qr svg{display:block;width:100%;height:auto}
+.lob-hint{text-align:center;font-size:13px;color:var(--muted);letter-spacing:.12em}
+.lob h4{font-family:var(--serif);font-size:15px;letter-spacing:.16em;color:var(--gold);margin-top:6px}
+.lob-pl{list-style:none;display:grid;gap:8px;padding:0!important}
+.lob-pl li{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;margin:0!important}
+.lob-pl span{flex:1;font-family:var(--serif);font-weight:600;letter-spacing:.08em;color:var(--cream)}
+.lob-pl em{font-style:normal;font-size:12.5px;color:var(--muted);letter-spacing:.12em}
+.lob-games{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lob-games button{height:46px;border-radius:12px;border:1px solid var(--line2);font-family:var(--serif);font-size:14px;letter-spacing:.06em;color:var(--cream)}
+.lob-games button.cur{background:var(--gold-grad);color:#1a140c;border-color:transparent;opacity:1}
+.pl-h{display:flex;align-items:center;gap:12px}
+.pl-h b{flex:1;font-family:var(--serif);font-size:20px;letter-spacing:.1em;color:var(--cream)}
+.pl-h span{font-size:12.5px;color:var(--muted)}
+.pl-dr{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:10px 0;color:var(--muted);letter-spacing:.2em}
+.pl-dr b{font-family:var(--latin);font-size:56px;font-weight:600;color:var(--gold);line-height:1}
+/* drink flash */
+.dflash{position:fixed;inset:0;z-index:170;display:grid;place-items:center;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(216,185,130,.28),rgba(11,10,9,0) 65%)}
+.dflash b{font-family:var(--serif);font-weight:700;font-size:clamp(54px,18vw,92px);letter-spacing:.2em;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(0,0,0,.8))}
+.dflash.on{animation:dflash 1.7s var(--ease)}
+@keyframes dflash{0%{opacity:0;transform:scale(1.3)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
 @keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:none}}
 @keyframes shakeX{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -158,6 +227,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5c.7 6 3.5 9.6 10.5 10.5-7 .9-9.8 4.5-10.5 10.5-.7-6-3.5-9.6-10.5-10.5C8.5 11.1 11.3 7.5 12 1.5z"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.3c2.4.2 4 1.9 4.5 4.6"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
 </svg>
 
@@ -181,12 +251,14 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
     </div>
     <div class="tools">
       
+      <button class="ib" id="netbtn" type="button" aria-label="多人連線"><svg class="i"><use href="#i-net"/></svg><span class="nb" id="netbadge" hidden></span></button>
       <button class="ib" id="snd" type="button" aria-label="音效：開" aria-pressed="true"><svg class="i"><use href="#i-snd"/></svg></button>
       <button class="ib" type="button" data-sheet="rules" aria-label="遊戲規則"><svg class="i"><use href="#i-help"/></svg></button>
     </div>
   </header>
 
   <main class="stage" id="stage">
+    <div class="local" id="local">
 
     <div class="meta">
       <span class="left">剩<b id="left">52</b>張</span>
@@ -204,6 +276,12 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
       <button class="btn btn-ghost" type="button" id="reset">洗牌</button>
     </div>
 
+    </div>
+    <section class="online" id="online" hidden>
+      <div class="pstrip" id="pstrip"></div>
+      <p class="owait" id="owait" hidden></p>
+      <div class="ogame" id="ogame"></div>
+    </section>
   </main>
 
   <p class="foot">五號 × 集合商務會所・喝酒遊戲<br>禁止酒駕 ｜ 飲酒過量，有害健康 ｜ 未滿十八歲禁止飲酒</p>
@@ -238,10 +316,19 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
     <dt>K</dt><dd><b>國王</b>：往國王杯倒一點自己的酒。抽到第四張 K 的人，要喝光國王杯！</dd>
   </dl>
 
+  <h4>多人連線</h4>
+  <p>點右上角的「人像」圖示建立房間，朋友掃 QR Code、點 LINE 分享的連結，或輸入 5 個字的房號，就能用自己的手機加入。每個人的手機會同步顯示遊戲進度。</p>
+
+  <p><b>國王杯連線版</b>：全房共用一副牌，依加入順序輪流抽。輪到你時你的手機才能抽，抽到的牌會同時出現在每個人的手機上。抽到 3 和第四張 K 會自動記一杯。</p>
+
+  <p>上方玩家列會記錄每個人今晚喝了幾杯，點玩家可以手動加減。房主可以在房間裡直接換遊戲，全房一起切換。</p>
   <p class="note">不喝酒的朋友，可以用飲料或水代替。喝酒請量力而為，喝了不開車。</p>
 </template>
 
+<template id="tpl-room" data-title="多人連線"></template>
+<template id="tpl-player" data-title="玩家"></template>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="dflash" id="dflash" aria-hidden="true"><b>你喝！</b></div>
 
 <script>
 /* ---------- shared helpers ---------- */
@@ -293,7 +380,7 @@ var Snd = (function(){
     boom: function(){ noise(1.1, 0.9, 700); tone(90, 0.8, 'sine', 0.5, 35); },
     flip: function(){ noise(0.08, 0.25, 4200); },
     clack: function(v, muffled){ noise(0.03 + v * 0.03, Math.min(0.55, 0.08 + v * 0.5), muffled ? 1400 + rnd(500) : 3000 + rnd(1800)); },
-    thud: function(){ noise(0.18, 0.6, 380); tone(110, 0.16, 'sine', 0.35, 60); },
+    thud: function(v){ v = v == null ? 0.8 : v; noise(0.12 + v * 0.1, 0.12 + v * 0.55, 300 + v * 200); tone(70 + v * 50, 0.18, 'sine', 0.08 + v * 0.32, 45); },
     get on(){ return on; },
     toggle: function(){ on = !on; store('no5-game-sound', on ? '1' : '0'); if (on) tone(660, 0.08, 'triangle', 0.12); return on; }
   };
@@ -347,6 +434,545 @@ var Sheet = (function(){
 })();
 </script>
 <script>
+/* Minimal QR encoder: byte mode, error correction level L, versions 1-6 (up to 134 bytes). */
+var QR = (function(){
+  var EC = [0, 7, 10, 15, 20, 26, 18], BLK = [0, 1, 1, 1, 1, 1, 2], TOT = [0, 26, 44, 70, 100, 134, 172], AL = [0, 0, 18, 22, 26, 30, 34];
+  function gmul(x, y){ var z = 0; for (var i = 7; i >= 0; i--){ z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; }
+  function divisor(d){
+    var r = [], i, j; for (i = 0; i < d - 1; i++) r.push(0); r.push(1);
+    var root = 1;
+    for (i = 0; i < d; i++){ for (j = 0; j < r.length; j++){ r[j] = gmul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = gmul(root, 2); }
+    return r;
+  }
+  function remainder(data, div){
+    var r = div.map(function(){ return 0; });
+    data.forEach(function(b){ var f = b ^ r.shift(); r.push(0); div.forEach(function(c, i){ r[i] ^= gmul(c, f); }); });
+    return r;
+  }
+  var MASKS = [
+    function(x, y){ return (x + y) % 2 === 0; },
+    function(x, y){ return y % 2 === 0; },
+    function(x, y){ return x % 3 === 0; },
+    function(x, y){ return (x + y) % 3 === 0; },
+    function(x, y){ return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; },
+    function(x, y){ return x * y % 2 + x * y % 3 === 0; },
+    function(x, y){ return (x * y % 2 + x * y % 3) % 2 === 0; },
+    function(x, y){ return ((x + y) % 2 + x * y % 3) % 2 === 0; }
+  ];
+  function make(text){
+    var bytes = Array.prototype.slice.call(new TextEncoder().encode(text)), v;
+    for (v = 1; v <= 6; v++) if (12 + bytes.length * 8 <= (TOT[v] - EC[v] * BLK[v]) * 8) break;
+    if (v > 6) return null;
+    var cap = TOT[v] - EC[v] * BLK[v], bits = [], i, j;
+    function put(val, n){ for (var k = n - 1; k >= 0; k--) bits.push((val >>> k) & 1); }
+    put(4, 4); put(bytes.length, 8); bytes.forEach(function(b){ put(b, 8); });
+    put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    var data = [];
+    for (i = 0; i < bits.length; i += 8){ var b = 0; for (j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+    for (var pad = 0xEC; data.length < cap; pad ^= 0xEC ^ 0x11) data.push(pad);
+    var nb = BLK[v], bl = cap / nb, div = divisor(EC[v]), blocks = [], ecs = [];
+    for (i = 0; i < nb; i++){ var d = data.slice(i * bl, (i + 1) * bl); blocks.push(d); ecs.push(remainder(d, div)); }
+    var all = [];
+    for (i = 0; i < bl; i++) for (j = 0; j < nb; j++) all.push(blocks[j][i]);
+    for (i = 0; i < EC[v]; i++) for (j = 0; j < nb; j++) all.push(ecs[j][i]);
+
+    var size = v * 4 + 17, M = [], F = [];
+    for (i = 0; i < size; i++){ M.push([]); F.push([]); for (j = 0; j < size; j++){ M[i].push(false); F[i].push(false); } }
+    function set(x, y, dark){ M[y][x] = !!dark; F[y][x] = true; }
+    for (i = 0; i < size; i++){ set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function(c){
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++){
+        var x = c[0] + dx, y = c[1] + dy; if (x < 0 || y < 0 || x >= size || y >= size) continue;
+        var dist = Math.max(Math.abs(dx), Math.abs(dy)); set(x, y, dist !== 2 && dist !== 4);
+      }
+    });
+    if (v >= 2){ var a = AL[v]; for (var ay = -2; ay <= 2; ay++) for (var ax = -2; ax <= 2; ax++) set(a + ax, a + ay, Math.max(Math.abs(ax), Math.abs(ay)) !== 1); }
+    function format(mask){
+      var dat = (1 << 3) | mask, rem = dat;
+      for (var k = 0; k < 10; k++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var fb = ((dat << 10) | rem) ^ 0x5412;
+      function bit(n){ return ((fb >>> n) & 1) !== 0; }
+      for (k = 0; k <= 5; k++) set(8, k, bit(k));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (k = 9; k < 15; k++) set(14 - k, 8, bit(k));
+      for (k = 0; k < 8; k++) set(size - 1 - k, 8, bit(k));
+      for (k = 8; k < 15; k++) set(8, size - 15 + k, bit(k));
+      set(8, size - 8, true);
+    }
+    format(0);
+    var n = 0;
+    for (var right = size - 1; right >= 1; right -= 2){
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++){
+        var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+        if (!F[y][x] && n < all.length * 8){ M[y][x] = ((all[n >>> 3] >>> (7 - (n & 7))) & 1) !== 0; n++; }
+      }
+    }
+    var base = M.map(function(r){ return r.slice(); }), best = null, bestP = 1e9;
+    for (var m = 0; m < 8; m++){
+      for (y = 0; y < size; y++) for (x = 0; x < size; x++) M[y][x] = F[y][x] ? M[y][x] : (base[y][x] !== MASKS[m](x, y));
+      format(m);
+      var p = penalty(M, size);
+      if (p < bestP){ bestP = p; best = M.map(function(r){ return r.slice(); }); }
+      for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (!F[y][x]) M[y][x] = base[y][x];
+    }
+    return best;
+  }
+  function penalty(M, size){
+    var p = 0, dark = 0, x, y;
+    for (var pass = 0; pass < 2; pass++) for (y = 0; y < size; y++){
+      var run = 1;
+      for (x = 1; x <= size; x++){
+        var a = x < size ? (pass ? M[x][y] : M[y][x]) : null, b = pass ? M[x - 1][y] : M[y][x - 1];
+        if (a === b) run++; else { if (run >= 5) p += 3 + run - 5; run = 1; }
+      }
+    }
+    for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++){ var c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (M[y][x]) dark++;
+    var total = size * size; p += (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
+    return p;
+  }
+  function svg(text, fg, bg){
+    var M = make(text); if (!M) return '';
+    var n = M.length, d = '';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (M[y][x]) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 ' + (n + 8) + ' ' + (n + 8) + '" shape-rendering="crispEdges"><rect x="-4" y="-4" width="' + (n + 8) + '" height="' + (n + 8) + '" fill="' + (bg || '#f4ecdd') + '"/><path fill="' + (fg || '#14110e') + '" d="' + d + '"/></svg>';
+  }
+  return { make: make, svg: svg };
+})();
+
+
+/* ---------- multi-phone play ----------
+ * Rooms run over MQTT-over-WebSocket on free public brokers (works from a static site).
+ * The room creator's phone is the host: it owns the game state, applies players' actions
+ * and publishes the full state (retained, so late joiners get it at once). If the host
+ * disappears, the next online player takes over. Every message is AES-GCM encrypted with
+ * a key derived from the room code, and the broker topic is a hash of the code.
+ */
+var Online = (function(){
+  var PAGE = (location.pathname.split('/').pop() || '').replace(/\.html?$/, '');
+  var GAMES = [['dice', '吹牛骰'], ['bomb', '終極密碼'], ['wheel', '懲罰轉盤'], ['kings', '國王杯'], ['truth', '真心話大冒險'], ['spy', '誰是臥底']];
+  var ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  var qs = new URLSearchParams(location.search);
+  var TEST = qs.get('net'), PID = qs.get('pid');
+  var BROKERS = TEST && /^ws:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(TEST) ? [TEST]
+    : ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081'];
+  var enc = new TextEncoder(), dec = new TextDecoder(), SUB = window.crypto && crypto.subtle;
+  var OFFLINE_MS = 13000;
+
+  function rid(n, al){ al = al || 'abcdefghijkmnpqrstuvwxyz23456789'; var a = crypto.getRandomValues(new Uint8Array(n)), s = ''; for (var i = 0; i < n; i++) s += al[a[i] % al.length]; return s; }
+  function sget(k){ try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v){ try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function clean(s){ return String(s || '').replace(/[<>&"\n\r]/g, '').trim().slice(0, 8) || '玩家'; }
+  function cat(list){ var n = 0; list.forEach(function(a){ n += a.length; }); var o = new Uint8Array(n), p = 0; list.forEach(function(a){ o.set(a, p); p += a.length; }); return o; }
+  function mstr(s){ var b = enc.encode(s); return cat([new Uint8Array([b.length >> 8, b.length & 255]), b]); }
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); }
+
+  var me = { id: PID || store('no5-net-id'), name: store('no5-net-name') || '' };
+  if (!me.id){ me.id = rid(10); store('no5-net-id', me.id); }
+
+  /* ---- minimal MQTT 3.1.1 client (QoS 0) ---- */
+  function Mqtt(url){
+    var self = this, ws, buf = new Uint8Array(0), pid = 1, ping = 0;
+    self.closed = false;
+    function send(h, body){
+      if (!ws || ws.readyState !== 1) return;
+      var len = body.length, lb = [];
+      do { var d = len % 128; len = Math.floor(len / 128); if (len > 0) d |= 128; lb.push(d); } while (len > 0);
+      try { ws.send(cat([new Uint8Array([h].concat(lb)), body])); } catch (e) {}
+    }
+    function fail(){ if (self.closed) return; self.closed = true; clearInterval(ping); try { ws.close(); } catch (x) {} if (self.onclose) self.onclose(); }
+    try { ws = new WebSocket(url, ['mqtt']); } catch (e) { setTimeout(fail, 0); return; }
+    ws.binaryType = 'arraybuffer';
+    ws.onopen = function(){ send(0x10, cat([new Uint8Array([0, 4, 77, 81, 84, 84, 4, 2, 0, 50]), mstr('no5' + rid(14))])); };
+    ws.onmessage = function(e){
+      buf = cat([buf, new Uint8Array(e.data)]);
+      while (buf.length >= 2){
+        var mul = 1, len = 0, i = 1, b;
+        do { if (i >= buf.length) return; b = buf[i++]; len += (b & 127) * mul; mul *= 128; } while (b & 128);
+        if (buf.length < i + len) return;
+        var h = buf[0], body = buf.slice(i, i + len), type = h >> 4; buf = buf.slice(i + len);
+        if (type === 2){ if (body[1] === 0){ ping = setInterval(function(){ send(0xC0, new Uint8Array(0)); }, 25000); if (self.onopen) self.onopen(); } else fail(); }
+        else if (type === 3){ var tl = (body[0] << 8) | body[1], off = 2 + tl + (((h >> 1) & 3) ? 2 : 0); if (self.onmsg) self.onmsg(dec.decode(body.subarray(2, 2 + tl)), body.slice(off)); }
+      }
+    };
+    ws.onclose = ws.onerror = fail;
+    self.sub = function(t){ var p = (pid++ & 0xffff) || 1; send(0x82, cat([new Uint8Array([p >> 8, p & 255]), mstr(t), new Uint8Array([0])])); };
+    self.pub = function(t, payload, retain){ send(0x30 | (retain ? 1 : 0), cat([mstr(t), payload])); };
+    self.close = function(){ if (self.closed) return; send(0xE0, new Uint8Array(0)); self.closed = true; clearInterval(ping); try { ws.close(); } catch (x) {} };
+  }
+
+  /* ---- keys ---- */
+  function derive(code){
+    if (!SUB){ var h = 5381; for (var i = 0; i < code.length; i++) h = ((h << 5) + h + code.charCodeAt(i)) >>> 0; return Promise.resolve({ topic: 'no5g/v1/p' + h.toString(16) + code.length, key: null }); }
+    return Promise.all([SUB.digest('SHA-256', enc.encode('no5|room|' + code)), SUB.digest('SHA-256', enc.encode('no5|key|' + code))]).then(function(r){
+      return SUB.importKey('raw', r[1], 'AES-GCM', false, ['encrypt', 'decrypt']).then(function(k){ return { topic: 'no5g/v1/' + hex(r[0]).slice(0, 24), key: k }; });
+    });
+  }
+  function seal(o, key){ var d = enc.encode(JSON.stringify(o)); if (!key) return Promise.resolve(d); var iv = crypto.getRandomValues(new Uint8Array(12)); return SUB.encrypt({ name: 'AES-GCM', iv: iv }, key, d).then(function(c){ return cat([iv, new Uint8Array(c)]); }); }
+  function unseal(b, key){
+    if (!key){ try { return Promise.resolve(JSON.parse(dec.decode(b))); } catch (e) { return Promise.reject(e); } }
+    return SUB.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, key, b.subarray(12)).then(function(p){ return JSON.parse(dec.decode(p)); });
+  }
+
+  /* ---- room ---- */
+  var R = { code: null, broker: 0, topic: '', key: null, conn: null, st: null, host: false, seen: {}, retry: 0, joinedAt: 0, lastEv: -1, hb: 0, rt: 0, wantJoin: false, joining: false, pre: null };
+  var G = null, active = false, lobbyOpen = false, firstRender = true, mounted = [];
+
+  function findP(st, id){ if (!st) return null; for (var i = 0; i < st.players.length; i++) if (st.players[i].id === id) return st.players[i]; return null; }
+  function isOn(id){ return id === me.id ? !!R.conn : Date.now() - (R.seen[id] || 0) < OFFLINE_MS; }
+  function nm(st, id){ var p = findP(st || R.st, id); return p ? p.name : '?'; }
+  function pub(sub, o, retain){ var c = R.conn, t = R.topic, k = R.key; if (!c) return; seal(o, k).then(function(b){ if (!c.closed) c.pub(t + sub, b, retain); }); }
+  function ev(st, text, kind, who){ st.ev = { n: ((st.ev && st.ev.n) || 0) + 1, t: text, k: kind || 'ok', w: who || [] }; }
+  function drink(st, ids, n){ ids.forEach(function(id){ st.drinks[id] = (st.drinks[id] || 0) + (n || 1); }); }
+
+  function connect(bi, cb){
+    var c = new Mqtt(BROKERS[bi]), done = false;
+    var to = setTimeout(function(){ if (!done){ done = true; c.onclose = null; c.close(); cb(null); } }, 7000);
+    c.onopen = function(){ if (done) return; done = true; clearTimeout(to); cb(c); };
+    c.onclose = function(){ if (!done){ done = true; clearTimeout(to); cb(null); } };
+  }
+  function find(code, hint, cb){
+    derive(code).then(function(k){
+      var order = [hint, 0, 1, 2].filter(function(x, i, a){ return typeof x === 'number' && x >= 0 && x < BROKERS.length && a.indexOf(x) === i; });
+      (function next(i){
+        if (i >= order.length) return cb(null);
+        connect(order[i], function(c){
+          if (!c) return next(i + 1);
+          var got = false;
+          var t = setTimeout(function(){ if (!got){ got = true; c.onmsg = null; c.onclose = null; c.close(); next(i + 1); } }, 3500);
+          c.onmsg = function(topic, p){
+            if (got || topic !== k.topic + '/s' || !p.length) return;
+            unseal(p, k.key).then(function(st){ if (got || !st || !st.players) return; got = true; clearTimeout(t); cb({ c: c, bi: order[i], k: k, st: st }); }, function(){});
+          };
+          c.onclose = function(){ if (!got){ got = true; clearTimeout(t); next(i + 1); } };
+          c.sub(k.topic + '/s');
+        });
+      })(0);
+    });
+  }
+  function attach(c, bi, k){
+    R.conn = c; R.broker = bi; R.topic = k.topic; R.key = k.key; R.retry = 0;
+    c.onmsg = onMsg; c.onclose = function(){ lost(c); };
+    c.sub(R.topic + '/s'); c.sub(R.topic + '/m');
+    sset('no5-net-room', JSON.stringify({ code: R.code, b: bi }));
+    clearInterval(R.hb); R.hb = setInterval(beat, 4000); setTimeout(beat, 300);
+    status();
+  }
+  function onMsg(topic, p){
+    if (!p.length) return;
+    var key = R.key;
+    unseal(p, key).then(function(m){
+      if (!m || key !== R.key) return;
+      if (topic === R.topic + '/s') return onState(m);
+      if (m.f && m.f !== me.id) R.seen[m.f] = Date.now();
+      if (m.k === 'p'){ if (!R.host && R.st && m.f === R.st.host && m.v > R.st.v) send({ t: 'sync' }); }
+      else if (m.k === 'a' && R.host && m.f !== me.id) act(m.f, m.a);
+    }, function(){});
+  }
+  function onState(st){
+    if (!st || !st.players) return;
+    var cur = R.st;
+    if (cur && ((st.ep || 0) < (cur.ep || 0) || ((st.ep || 0) === (cur.ep || 0) && st.v <= cur.v))) return;
+    var wasIn = cur && findP(cur, me.id);
+    R.st = st; R.host = st.host === me.id;
+    if (!R.seen[st.host]) R.seen[st.host] = Date.now();
+    if (findP(st, me.id)) R.wantJoin = false;
+    else if (wasIn && !R.wantJoin){ gone('你已被移出房間'); return; }
+    render();
+  }
+  function send(a){ if (!R.st) return; if (R.host) act(me.id, a); else pub('/m', { k: 'a', f: me.id, a: a }); }
+  function removeP(st, id){
+    var idx = -1; st.players.forEach(function(p, i){ if (p.id === id) idx = i; });
+    if (idx < 0) return false;
+    st.players.splice(idx, 1);
+    if (st.g && typeof st.g.turn === 'number' && st.players.length){ if (idx < st.g.turn) st.g.turn--; st.g.turn = ((st.g.turn % st.players.length) + st.players.length) % st.players.length; }
+    if (G && G.left && st.g && st.game === PAGE) G.left(st, id, H);
+    return true;
+  }
+  function act(from, a){
+    var st = R.st; if (!st || !a) return;
+    var ch = false, p = findP(st, from);
+    if (a.t === 'join'){
+      if (!p){ st.players.push({ id: from, name: clean(a.name) }); if (!(from in st.drinks)) st.drinks[from] = 0; if (G && G.joined && st.g && st.game === PAGE) G.joined(st, from, H); ev(st, clean(a.name) + ' 加入了', 'tap'); ch = true; }
+      else if (a.name && p.name !== clean(a.name)){ p.name = clean(a.name); ch = true; }
+      else republish();
+    }
+    else if (a.t === 'sync') republish();
+    else if (!p) return;
+    else if (a.t === 'leave'){ removeP(st, from); ev(st, p.name + ' 離開了', 'tap'); ch = true; }
+    else if (a.t === 'drink'){ if (findP(st, a.id)){ st.drinks[a.id] = Math.max(0, (st.drinks[a.id] || 0) + (a.d > 0 ? 1 : -1)); ch = true; } }
+    else if (a.t === 'kick'){ var q = findP(st, a.id); if (from === st.host && q && a.id !== st.host){ removeP(st, a.id); ev(st, q.name + ' 被移出房間', 'tap'); ch = true; } }
+    else if (a.t === 'game'){ if (from === st.host && GAMES.some(function(x){ return x[0] === a.id; }) && a.id !== st.game){ st.game = a.id; st.g = null; ch = true; } }
+    else if (a.t === 'skip'){ if (st.g && typeof st.g.turn === 'number' && st.players.length){ var cp = st.players[st.g.turn % st.players.length]; st.g.turn = (st.g.turn + 1) % st.players.length; ev(st, '跳過 ' + (cp ? cp.name : ''), 'tap'); ch = true; } }
+    else if (a.t === 'restart'){ if (from === st.host && G && st.game === PAGE){ G.start(st, H); ch = true; } }
+    else if (G && G.act && st.g && st.game === PAGE) ch = !!G.act(st, a, from, H);
+    if (ch) commit();
+  }
+  function commit(){ var st = R.st; if (!st) return; st.v++; pub('/s', st, true); render(); }
+  function republish(){ if (R.st && R.host) pub('/s', R.st, true); }
+  function beat(){
+    if (!R.conn) return;
+    pub('/m', { k: 'p', f: me.id, n: me.name, v: R.st ? R.st.v : 0 });
+    if (R.wantJoin && R.st && !R.host) pub('/m', { k: 'a', f: me.id, a: { t: 'join', name: me.name } });
+    var st = R.st, now = Date.now();
+    if (st && !R.host && now - R.joinedAt > 9000 && now - (R.seen[st.host] || 0) > OFFLINE_MS + 1000 && findP(st, me.id)){
+      var c = st.players.filter(function(p){ return p.id !== st.host && isOn(p.id); })[0];
+      if (c && c.id === me.id){
+        var old = findP(st, st.host);
+        st.host = me.id; st.ep = (st.ep || 0) + 1; R.host = true;
+        ev(st, (old ? old.name : '房主') + ' 斷線了，由 ' + me.name + ' 接手房主', 'ok');
+        commit();
+      }
+    }
+    if (active) renderStrip();
+  }
+  function lost(c){
+    if (c !== R.conn) return;
+    R.conn = null; status(); if (active) renderStrip();
+    if (!R.code) return;
+    clearTimeout(R.rt); R.rt = setTimeout(reconnect, Math.min(8000, 700 * Math.pow(2, R.retry++)));
+  }
+  function reconnect(){
+    if (!R.code || R.conn) return;
+    var code = R.code;
+    derive(code).then(function(k){
+      connect(R.broker, function(c){
+        if (R.code !== code){ if (c) c.close(); return; }
+        if (!c){ R.retry++; clearTimeout(R.rt); R.rt = setTimeout(reconnect, Math.min(8000, 700 * Math.pow(2, R.retry))); return; }
+        attach(c, R.broker, k);
+        if (R.host) setTimeout(function(){ if (R.host) republish(); }, 1500);
+        else { R.wantJoin = !R.st || !findP(R.st, me.id); send({ t: R.wantJoin ? 'join' : 'sync', name: me.name }); }
+      });
+    });
+  }
+  function create(){
+    var code = rid(5, ALPHA);
+    R.code = code; R.joining = true; status(); lobby();
+    derive(code).then(function(k){
+      (function tryB(i){
+        if (R.code !== code) return;
+        if (i >= BROKERS.length){ R.code = null; R.joining = false; status(); toast('連不上伺服器，請檢查網路', 2400); lobby(); return; }
+        connect(i, function(c){
+          if (!c) return tryB(i + 1);
+          if (R.code !== code){ c.close(); return; }
+          var st = { v: 1, ep: 0, code: code, game: PAGE, host: me.id, players: [{ id: me.id, name: me.name }], drinks: {}, ev: { n: 0 }, g: null };
+          st.drinks[me.id] = 0;
+          R.st = st; R.host = true; R.joinedAt = Date.now(); R.lastEv = 0; R.joining = false; firstRender = true;
+          attach(c, i, k);
+          if (G) G.start(st, H);
+          commit(); lobby();
+        });
+      })(0);
+    });
+  }
+  function join(code, hint){
+    code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length !== 5){ toast('房號是 5 個字'); return; }
+    if (R.code === code && (R.conn || R.joining)) return;
+    if (R.code) quietClose();
+    R.code = code; R.joining = true; R.st = null; status(); lobby();
+    find(code, hint, function(r){
+      if (R.code !== code){ if (r) r.c.close(); return; }
+      R.joining = false;
+      if (!r){ R.code = null; sset('no5-net-room', null); status(); toast('找不到房間 ' + code, 2400); lobby(); return; }
+      R.joinedAt = Date.now(); R.lastEv = r.st.ev ? r.st.ev.n : 0; firstRender = true;
+      attach(r.c, r.bi, r.k);
+      R.wantJoin = !findP(r.st, me.id);
+      onState(r.st);
+      if (R.host) setTimeout(function(){ if (R.host) republish(); }, 1500);
+      else send({ t: 'join', name: me.name });
+      if (lobbyOpen && !R.host){ Sheet.close(); toast('已加入房間 ' + code, 2000); } else lobby();
+    });
+  }
+  function quietClose(){
+    clearInterval(R.hb); clearTimeout(R.rt);
+    var cc = R.conn; R.conn = null;
+    if (cc) setTimeout(function(){ cc.onclose = null; cc.close(); }, 600);
+    R.code = null; R.st = null; R.host = false; R.wantJoin = false; R.joining = false; R.seen = {};
+    sset('no5-net-room', null);
+  }
+  function leave(){
+    var st = R.st, c = R.conn;
+    if (c && st){
+      if (R.host){
+        removeP(st, me.id);
+        if (st.players.length){ st.host = st.players[0].id; st.ep = (st.ep || 0) + 1; ev(st, me.name + ' 離開了，由 ' + st.players[0].name + ' 接手房主', 'ok'); st.v++; pub('/s', st, true); }
+        else c.pub(R.topic + '/s', new Uint8Array(0), true);
+      } else pub('/m', { k: 'a', f: me.id, a: { t: 'leave' } });
+    }
+    quietClose(); exitOnline(); status(); lobby(); toast('已離開房間');
+  }
+  function gone(msg){ quietClose(); exitOnline(); status(); lobby(); toast(msg, 2400); }
+  function gotoGame(id){
+    if (R.navigating) return; R.navigating = true;
+    var label = GAMES.filter(function(x){ return x[0] === id; })[0];
+    toast('房主換成「' + (label ? label[1] : id) + '」，切換中…', 3000);
+    var extra = (TEST ? '&net=' + encodeURIComponent(TEST) : '') + (PID ? '&pid=' + encodeURIComponent(PID) : '');
+    setTimeout(function(){ location.href = id + '.html?r=' + R.code + '&b=' + R.broker + extra; }, 700);
+  }
+  function link(){ return location.origin + location.pathname + '?r=' + R.code + '&b=' + R.broker + (TEST ? '&net=' + encodeURIComponent(TEST) : ''); }
+
+  /* ---- view ---- */
+  function mount(list){
+    var host = $('#ogame');
+    list.forEach(function(el){ if (!el || el.__mounted) return; var ph = document.createComment('m'); el.parentNode.insertBefore(ph, el); el.__mounted = ph; mounted.push(el); host.appendChild(el); });
+  }
+  function unmount(){ mounted.forEach(function(el){ var ph = el.__mounted; if (ph && ph.parentNode){ ph.parentNode.insertBefore(el, ph); ph.parentNode.removeChild(ph); } el.__mounted = null; }); mounted = []; }
+  function enterOnline(){
+    if (active) return; active = true;
+    document.documentElement.classList.add('is-online');
+    $('#local').hidden = true; $('#online').hidden = false;
+    if (G && G.enter) G.enter(H);
+  }
+  function exitOnline(){
+    if (!active) return; active = false;
+    if (G && G.exit) G.exit(H);
+    unmount(); $('#ogame').innerHTML = '';
+    document.documentElement.classList.remove('is-online');
+    $('#local').hidden = false; $('#online').hidden = true;
+    if (G && G.after) G.after(H);
+  }
+  function col(id){ var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return 'hsl(' + h + ',32%,38%)'; }
+  function avatar(p, host){ return '<i class="av" style="background:' + col(p.id) + '">' + esc(p.name.slice(0, 1)) + (host ? '<s aria-label="房主">♛</s>' : '') + '</i>'; }
+  function renderStrip(){
+    var st = R.st, el = $('#pstrip'); if (!st || !el) return;
+    var turn = G && G.turnId && st.g && st.game === PAGE ? G.turnId(st, H) : null;
+    var marks = G && G.marks && st.g && st.game === PAGE ? G.marks(st, H) : {};
+    var h = '<button class="rc" type="button" data-net="lobby" aria-label="房間 ' + st.code + '"><i class="dot ' + (R.conn ? 'ok' : 'bad') + '"></i>' + st.code + '</button>';
+    st.players.forEach(function(p){
+      var cls = 'pc' + (p.id === turn ? ' turn' : '') + (p.id === me.id ? ' me' : '') + (isOn(p.id) ? '' : ' off');
+      h += '<button class="' + cls + '" type="button" data-pl="' + esc(p.id) + '">' + avatar(p, p.id === st.host) + '<span>' + esc(p.name) + '</span><em>' + (marks[p.id] != null ? marks[p.id] : '🍺 ' + (st.drinks[p.id] || 0)) + '</em></button>';
+    });
+    el.innerHTML = h;
+    var t = el.querySelector('.turn'); if (t && t.scrollIntoView) { var l = t.offsetLeft - el.clientWidth / 2 + t.clientWidth / 2; el.scrollTo({ left: l, behavior: 'smooth' }); }
+  }
+  function render(){
+    var st = R.st; if (!st) return;
+    if (st.game !== PAGE){ enterOnline(); renderStrip(); $('#owait').hidden = false; $('#owait').textContent = '切換遊戲中…'; gotoGame(st.game); return; }
+    enterOnline();
+    if (R.host && !st.g && G){ G.start(st, H); commit(); return; }
+    renderStrip();
+    var ready = !!(G && st.g);
+    $('#owait').hidden = ready;
+    if (!ready) $('#owait').textContent = '等待房主開始…';
+    if (ready) G.render(st, H, firstRender);
+    if (st.ev && st.ev.n > R.lastEv){ var e = st.ev, fresh = R.lastEv >= 0 && !firstRender; R.lastEv = e.n; if (fresh && e.t) notify(e); }
+    firstRender = false;
+    if (lobbyOpen) lobby();
+    status();
+  }
+  function notify(e){
+    toast(e.t, 2800);
+    var f = Snd[e.k]; if (typeof f === 'function') f.call(Snd); else Snd.ok();
+    if (e.w && e.w.indexOf(me.id) >= 0){ var d = $('#dflash'); d.classList.remove('on'); void d.offsetWidth; d.classList.add('on'); buzz([180, 70, 180]); }
+  }
+  function status(){
+    var b = $('#netbtn'), n = $('#netbadge'); if (!b) return;
+    b.classList.toggle('on', !!(R.code && R.conn)); b.classList.toggle('busy', !!(R.code && !R.conn));
+    if (R.st && R.code){ n.hidden = false; n.textContent = R.st.players.length; } else n.hidden = true;
+  }
+
+  /* ---- lobby sheet ---- */
+  function openLobby(){ Sheet.open('room', function(){ lobbyOpen = false; }); lobbyOpen = true; lobby(); }
+  function lobby(){
+    if (!lobbyOpen) return;
+    var b = Sheet.box, st = R.st, h;
+    if (!R.code || (R.joining && !st)){
+      var busy = R.joining, pre = R.pre || '';
+      h = '<div class="lob">' +
+        '<p class="lob-lead">每個人用自己的手機加入同一個房間，就能一起玩。</p>' +
+        '<label class="fld"><span>你的暱稱</span><input id="o-nm" maxlength="8" placeholder="例如：阿金" value="' + esc(me.name) + '" autocomplete="nickname"></label>' +
+        (pre ? '<button class="btn btn-gold btn-block" type="button" id="o-jpre"' + (busy ? ' disabled' : '') + '>' + (busy ? '連線中…' : '加入房間 ' + esc(pre)) + '</button><div class="lob-or"><span>或</span></div><button class="btn btn-ghost btn-block" type="button" id="o-mk"' + (busy ? ' disabled' : '') + '>自己建立新房間</button>'
+             : '<button class="btn btn-gold btn-block" type="button" id="o-mk"' + (busy ? ' disabled' : '') + '>' + (busy && !R.pre ? '連線中…' : '建立房間') + '</button>' +
+               '<div class="lob-or"><span>或輸入房號加入</span></div>' +
+               '<div class="lob-join"><input id="o-cd" maxlength="5" placeholder="房號" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn btn-ghost" type="button" id="o-jn"' + (busy ? ' disabled' : '') + '>加入</button></div>') +
+        '<p class="lob-note">連線透過免費公共伺服器，訊息會加密。玩的時候請保持網路連線。</p></div>';
+      b.innerHTML = h;
+      function name(){ var v = clean($('#o-nm', b).value); if (!$('#o-nm', b).value.trim()){ toast('先輸入暱稱'); $('#o-nm', b).focus(); return null; } me.name = v; store('no5-net-name', v); return v; }
+      var mk = $('#o-mk', b); if (mk) mk.addEventListener('click', function(){ if (!name()) return; Snd.unlock(); R.pre = null; create(); });
+      var jn = $('#o-jn', b); if (jn) jn.addEventListener('click', function(){ if (!name()) return; Snd.unlock(); join($('#o-cd', b).value, 0); });
+      var cd = $('#o-cd', b); if (cd) cd.addEventListener('keydown', function(e){ if (e.key === 'Enter') jn.click(); });
+      var jp = $('#o-jpre', b); if (jp) jp.addEventListener('click', function(){ if (!name()) return; Snd.unlock(); var c = R.pre; R.pre = null; join(c, +(qs.get('b') || 0)); });
+      return;
+    }
+    if (!st){ b.innerHTML = '<div class="lob"><p class="lob-lead">正在連線到房間 ' + esc(R.code) + '…</p></div>'; return; }
+    var url = link(), now = Date.now();
+    h = '<div class="lob">' +
+      '<div class="lob-code"><small>房號</small><b>' + esc(st.code) + '</b><span class="dot ' + (R.conn ? 'ok' : 'bad') + '"></span></div>' +
+      '<div class="lob-qr">' + QR.svg(url) + '</div>' +
+      '<p class="lob-hint">朋友用手機相機掃描，或分享連結</p>' +
+      '<div class="row"><a class="btn btn-gold btn-sm" href="https://line.me/R/share?text=' + encodeURIComponent('來玩喝酒遊戲！房號 ' + st.code + '\n' + url) + '" target="_blank" rel="noopener">分享到 LINE</a><button class="btn btn-ghost btn-sm" type="button" id="o-cp">複製連結</button></div>' +
+      '<h4>玩家・' + st.players.length + ' 人</h4><ul class="lob-pl">' +
+      st.players.map(function(p){ return '<li>' + avatar(p, p.id === st.host) + '<span>' + esc(p.name) + '</span><em>' + (p.id === st.host ? '房主' : '') + (p.id === me.id ? ' 你' : '') + (isOn(p.id) ? '' : ' 離線') + '</em></li>'; }).join('') + '</ul>';
+    if (R.host){
+      h += '<h4>換遊戲（全房一起換）</h4><div class="lob-games">' + GAMES.map(function(g){ return '<button type="button" data-g="' + g[0] + '"' + (g[0] === st.game ? ' class="cur" disabled' : '') + '>' + g[1] + '</button>'; }).join('') + '</div>' +
+           '<button class="btn btn-ghost btn-block btn-sm" type="button" id="o-rs">這個遊戲重新開始</button>';
+    }
+    h += '<button class="txt-link" type="button" id="o-lv">離開房間</button></div>';
+    b.innerHTML = h;
+    $('#o-cp', b).addEventListener('click', function(){ copy(url, '連結已複製'); });
+    $('#o-lv', b).addEventListener('click', function(){ Sheet.close(); leave(); });
+    $$('[data-g]', b).forEach(function(x){ x.addEventListener('click', function(){ Sheet.close(); send({ t: 'game', id: x.dataset.g }); }); });
+    var rs = $('#o-rs', b); if (rs) rs.addEventListener('click', function(){ Sheet.close(); send({ t: 'restart' }); });
+  }
+  function copy(text, msg){
+    function fb(){ var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(msg); } catch (e) { toast(text); } document.body.removeChild(ta); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ toast(msg); }, fb); else fb();
+  }
+  function openPlayer(id){
+    var st = R.st, p = findP(st, id); if (!p) return;
+    var box = Sheet.open('player');
+    function paint(){
+      var s = R.st; if (!findP(s, id)){ Sheet.close(); return; }
+      box.innerHTML = '<div class="lob"><div class="pl-h">' + avatar(p, id === s.host) + '<b>' + esc(p.name) + (id === me.id ? '（你）' : '') + '</b><span>' + (isOn(id) ? '在線上' : '離線') + '</span></div>' +
+        '<div class="pl-dr"><span>今晚喝了</span><b>' + (s.drinks[id] || 0) + '</b><span>杯</span></div>' +
+        '<div class="row"><button class="btn btn-ghost btn-sm" type="button" data-d="-1">− 1 杯</button><button class="btn btn-gold btn-sm" type="button" data-d="1">＋ 1 杯</button></div>' +
+        (R.host && id !== me.id ? '<button class="txt-link" type="button" id="o-kick">移出房間</button>' : '') + '</div>';
+      $$('[data-d]', box).forEach(function(x){ x.addEventListener('click', function(){ send({ t: 'drink', id: id, d: +x.dataset.d }); Snd.tap(); setTimeout(paint, 250); }); });
+      var k = $('#o-kick', box); if (k) k.addEventListener('click', function(){ send({ t: 'kick', id: id }); Sheet.close(); });
+    }
+    paint();
+  }
+
+  var H = {
+    me: function(){ return me.id; }, isHost: function(){ return R.host; },
+    name: nm, online: isOn, ev: ev, drink: drink, send: send, esc: esc, mount: mount,
+    players: function(){ return R.st ? R.st.players : []; },
+    turnLine: function(st, id, mine, other){
+      var on = isOn(id);
+      return '<p class="ostat' + (id === me.id ? ' mine' : '') + '">' + (id === me.id ? mine : other.replace('{n}', '<b>' + esc(nm(st, id)) + '</b>')) +
+        (!on && id !== me.id ? ' <button class="oskip" type="button" data-act="' + (G && G.skipAct || 'skip') + '">他離線了，跳過</button>' : '') + '</p>';
+    }
+  };
+
+  function boot(){
+    var nb = $('#netbtn'); if (!nb) return;
+    nb.addEventListener('click', openLobby);
+    document.addEventListener('click', function(e){
+      var t = e.target.closest('[data-net="lobby"]'); if (t){ openLobby(); return; }
+      t = e.target.closest('[data-pl]'); if (t && t.closest('#pstrip')){ openPlayer(t.getAttribute('data-pl')); return; }
+      t = e.target.closest('[data-act]'); if (t && active){ send({ t: t.getAttribute('data-act') }); }
+    });
+    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && R.code && !R.conn && !R.joining){ clearTimeout(R.rt); reconnect(); } });
+    var r = qs.get('r'), saved = null;
+    try { saved = JSON.parse(sget('no5-net-room') || 'null'); } catch (e) {}
+    if (r){ r = r.toUpperCase(); if (saved && saved.code === r) join(r, saved.b); else if (me.name) join(r, +(qs.get('b') || 0)); else { R.pre = r; setTimeout(openLobby, 400); } }
+    else if (saved && saved.code) join(saved.code, saved.b);
+    status();
+  }
+
+  return {
+    register: function(def){ G = def; }, boot: boot, send: send, H: H,
+    get active(){ return active; }, get st(){ return R.st; }, get me(){ return me.id; }, get isHost(){ return R.host; },
+    myTurn: function(){ var st = R.st; return !!(active && st && st.g && G && G.turnId && G.turnId(st, H) === me.id); },
+    _R: R
+  };
+})();
+
+</script>
+<script>
 /* ---------- game ---------- */
 
 var RULES = {
@@ -368,57 +994,101 @@ var RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'], SUITS = [['�
 var CROWN = '<svg viewBox="0 0 24 24" class="i" style="width:26px;height:26px"><path d="M3 8.5l4.6 3.8L12 5l4.4 7.3L21 8.5l-1.9 9.5H4.9z" fill="currentColor" stroke="none"/><path d="M5 20.5h14" stroke="currentColor" stroke-width="1.6"/></svg>';
 var deck = [], kings = 0, busy = false;
 var cardEl = $('#card'), front = $('#front'), rule = $('#rule');
-
-function newDeck(){
-  deck = []; RANKS.forEach(function(r){ SUITS.forEach(function(s){ deck.push([r, s[0], s[1]]); }); });
-  shuffle(deck); kings = 0; paintMeta();
-}
-function paintMeta(){
-  $('#left').textContent = deck.length;
-  var h = ''; for (var i = 0; i < 4; i++) h += CROWN.replace('class="i"', 'class="i' + (i < kings ? ' on' : '') + '"');
+function freshDeck(){ var d = []; RANKS.forEach(function(r){ SUITS.forEach(function(s){ d.push([r, s[0], s[1]]); }); }); return shuffle(d); }
+function newDeck(){ deck = freshDeck(); kings = 0; paintMeta(deck.length, kings); }
+function paintMeta(left, k){
+  $('#left').textContent = left;
+  var h = ''; for (var i = 0; i < 4; i++) h += CROWN.replace('class="i"', 'class="i' + (i < k ? ' on' : '') + '"');
   $('#crowns').innerHTML = h;
-  $('#crowns').setAttribute('aria-label', '已抽出 ' + kings + ' 張 K');
+  $('#crowns').setAttribute('aria-label', '已抽出 ' + k + ' 張 K');
 }
 function setRule(title, text, king){
   rule.className = 'rule' + (king ? ' king' : '');
   rule.innerHTML = '<b>' + title + '</b><p>' + text + '</p>';
   void rule.offsetWidth; rule.classList.add('pop');
 }
-function draw(){
-  if (busy) return;
-  Snd.unlock();
-  if (!deck.length){ setRule('牌抽完了', '按「洗牌」再來一輪。'); Snd.bad(); return; }
-  busy = true;
+/* show a card face up; k = number of kings drawn including this one */
+function present(c, k, left, who, animate){
+  var r = c[0], suit = c[1], red = c[2], info = RULES[r], king = r === 'K', text = info[1];
+  if (king) text = k < 4 ? '往國王杯倒一點酒。（第 ' + k + ' 張 K，還剩 ' + (4 - k) + ' 張）' : '第四張 K！喝光國王杯！';
   var show = function(){
-    if (!deck.length){ busy = false; return; }
-    var c = deck.pop(), r = c[0], suit = c[1], red = c[2], info = RULES[r], king = false, text = info[1];
-    if (r === 'K'){
-      kings++; king = true;
-      text = kings < 4 ? '往國王杯倒一點酒。（第 ' + kings + ' 張 K，還剩 ' + (4 - kings) + ' 張）' : '第四張 K！喝光國王杯！';
-    }
     front.className = 'face front' + (red ? ' red' : '');
     front.innerHTML = '<div class="corner tl"><b>' + r + '</b><i>' + suit + '</i></div><div class="pip">' + suit + '</div><div class="tag">' + info[0] + '</div><div class="corner br"><b>' + r + '</b><i>' + suit + '</i></div>';
-    cardEl.setAttribute('aria-label', r + ' ' + suit + '：' + info[0] + '。點一下抽下一張');
-    cardEl.classList.add('flip'); Snd.flip();
+    cardEl.setAttribute('aria-label', r + ' ' + suit + '：' + info[0]);
+    cardEl.classList.add('flip'); if (animate) Snd.flip();
     setTimeout(function(){
-      paintMeta();
-      if (king && kings === 4){ setRule('👑 喝光國王杯！', text, true); Snd.boom(); buzz([200, 60, 200, 60, 400]); }
-      else if (king){ setRule('國王 K', text, true); Snd.win(); buzz(60); }
-      else { setRule(r + '・' + info[0], text); Snd.ok(); buzz(25); }
+      paintMeta(left, k);
+      var title = (who ? who + '・' : '') + (king && k === 4 ? '👑 喝光國王杯！' : king ? '國王 K' : r + '・' + info[0]);
+      setRule(title, text, king);
+      if (animate && !Online.active){ if (king && k === 4){ Snd.boom(); buzz([200, 60, 200, 60, 400]); } else if (king){ Snd.win(); buzz(60); } else { Snd.ok(); buzz(25); } }
+      else if (animate && !(king && k === 4) && r !== '3') Snd.ok();
       busy = false;
-    }, 360);
+    }, animate ? 360 : 0);
   };
-  if (cardEl.classList.contains('flip')){ cardEl.classList.remove('flip'); setTimeout(show, 420); }
-  else show();
+  busy = true;
+  if (cardEl.classList.contains('flip') && animate){ cardEl.classList.remove('flip'); setTimeout(show, 420); } else show();
+}
+function draw(){
+  if (busy && !Online.active) return;
+  Snd.unlock();
+  if (Online.active){
+    var st = Online.st;
+    if (!Online.myTurn()){ toast('還沒輪到你'); return; }
+    if (!st.g.deck.length){ toast('牌抽完了，按洗牌'); return; }
+    Online.send({ t: 'draw' }); return;
+  }
+  if (!deck.length){ setRule('牌抽完了', '按「洗牌」再來一輪。'); Snd.bad(); return; }
+  var c = deck.pop(); if (c[0] === 'K') kings++;
+  present(c, kings, deck.length, '', true);
 }
 $('#draw').addEventListener('click', draw);
 cardEl.addEventListener('click', draw);
 cardEl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); draw(); } });
 $('#reset').addEventListener('click', function(){
+  if (Online.active){ Online.send({ t: 'kreset' }); return; }
   cardEl.classList.remove('flip'); newDeck();
   setRule('洗好牌了', '國王杯倒乾淨，重新開始！'); Snd.rattle();
 });
 newDeck();
+
+/* ---------- multi-phone: shared deck, take turns ---------- */
+var lastN = -1;
+function cur(st){ return st.players[st.g.turn % st.players.length]; }
+Online.register({
+  turnId: function(st){ var p = cur(st); return p && p.id; },
+  start: function(st){ st.g = { deck: freshDeck(), kings: 0, card: null, by: null, turn: 0, n: 0 }; },
+  act: function(st, a, from, H){
+    var g = st.g;
+    if (a.t === 'draw'){
+      var p = cur(st); if (!p || p.id !== from || !g.deck.length) return false;
+      var c = g.deck.pop(); g.card = c; g.by = from; g.n++;
+      if (c[0] === 'K'){ g.kings++; if (g.kings === 4){ H.drink(st, [from]); H.ev(st, '👑 ' + p.name + ' 抽到第四張 K，喝光國王杯！', 'boom', [from]); } }
+      else if (c[0] === '3'){ H.drink(st, [from]); H.ev(st, p.name + ' 抽到 3，自己喝！', 'bad', [from]); }
+      g.turn = (g.turn + 1) % st.players.length;
+      return true;
+    }
+    if (a.t === 'kreset'){ g.deck = freshDeck(); g.kings = 0; g.card = null; g.by = null; g.n++; H.ev(st, H.name(st, from) + ' 重新洗牌，國王杯倒乾淨', 'tap'); return true; }
+    return false;
+  },
+  enter: function(H){
+    $('#ogame').insertAdjacentHTML('beforeend', '<div id="o-kstat"></div>');
+    H.mount([$('.meta'), $('.table'), $('#rule'), $('.acts')]);
+    lastN = -1;
+  },
+  after: function(){ cardEl.classList.remove('flip'); newDeck(); busy = false; setRule('準備好了嗎？', '桌子中間放一個空杯當「國王杯」，點牌開始抽。'); },
+  render: function(st, H, first){
+    var g = st.g, p = cur(st), mine = p && p.id === H.me();
+    $('#o-kstat').innerHTML = p ? H.turnLine(st, p.id, '輪到你抽牌！點牌或按「抽牌」', '輪到 {n} 抽牌') : '';
+    $('#draw').disabled = !mine || !g.deck.length;
+    $('#draw').textContent = mine ? '抽牌' : '等 ' + (p ? p.name : '') + ' 抽';
+    if (g.n !== lastN){
+      lastN = g.n;
+      if (g.card) present(g.card, g.kings, g.deck.length, H.name(st, g.by), !first);
+      else { cardEl.classList.remove('flip'); busy = false; paintMeta(g.deck.length, g.kings); setRule('洗好牌了', '國王杯倒乾淨，從 ' + (p ? p.name : '') + ' 開始抽。'); }
+    } else paintMeta(g.deck.length, g.kings);
+  }
+});
+Online.boot();
 
 </script>
 </body>
