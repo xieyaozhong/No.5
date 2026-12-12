@@ -358,6 +358,8 @@ var Snd = (function(){
     rattle: function(){ for (var i = 0; i < 9; i++) setTimeout(function(){ noise(0.05, 0.35, 2600); }, i * 70 + rnd(30)); },
     boom: function(){ noise(1.1, 0.9, 700); tone(90, 0.8, 'sine', 0.5, 35); },
     flip: function(){ noise(0.08, 0.25, 4200); },
+    clack: function(v, muffled){ noise(0.03 + v * 0.03, Math.min(0.55, 0.08 + v * 0.5), muffled ? 1400 + rnd(500) : 3000 + rnd(1800)); },
+    thud: function(){ noise(0.18, 0.6, 380); tone(110, 0.16, 'sine', 0.35, 60); },
     get on(){ return on; },
     toggle: function(){ on = !on; store('no5-game-sound', on ? '1' : '0'); if (on) tone(660, 0.08, 'triangle', 0.12); return on; }
   };

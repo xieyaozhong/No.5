@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>吹牛骰｜喝酒遊戲・五號 × 集合商務會所</title>
-<meta name="description" content="手機就是骰盅：搖骰、按住偷看、一鍵開骰自動算點數，1 點萬用一鍵切換。">
+<meta name="description" content="3D 物理骰子：真的會翻滾、碰撞、彈跳。骰盅模式可按住偷看、搖手機搖骰；擲骰模式直接看點數。">
 <meta name="theme-color" content="#0b0a09">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="吹牛骰｜喝酒遊戲">
-<meta property="og:description" content="手機就是骰盅：搖骰、按住偷看、一鍵開骰自動算點數，1 點萬用一鍵切換。">
+<meta property="og:description" content="3D 物理骰子：真的會翻滾、碰撞、彈跳。骰盅模式可按住偷看、搖手機搖骰；擲骰模式直接看點數。">
 <meta property="og:image" content="https://xieyaozhong.github.io/No.5/assets/og.jpg">
 <link rel="icon" type="image/png" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -118,21 +118,37 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-.dice-n{display:flex;flex-direction:column;gap:10px}
-.cup-area{position:relative;height:min(62vw,300px);margin-top:6px}
-.tray{position:absolute;left:4%;right:4%;bottom:0;height:72%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#2a231b 0%,#15110d 62%,#0d0b09 100%);border:1px solid var(--line2);box-shadow:inset 0 10px 30px rgba(0,0,0,.7),0 24px 50px -20px rgba(0,0,0,.9);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px 10px;padding:8% 22% 9%}
-.die{width:clamp(36px,11vw,50px);height:clamp(36px,11vw,50px);filter:drop-shadow(0 6px 6px rgba(0,0,0,.55));transition:transform .4s var(--ease)}
-.die svg{width:100%;height:100%;display:block}
-.cup{position:absolute;left:50%;bottom:5%;width:min(76%,300px);height:96%;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .5s var(--ease),opacity .5s;cursor:grab;touch-action:none;z-index:3}
-.cup svg{width:100%;height:100%;display:block;filter:drop-shadow(0 26px 30px rgba(0,0,0,.75))}
-.cup .hint{position:absolute;left:0;right:0;top:57%;text-align:center;font-family:var(--serif);font-size:14px;letter-spacing:.3em;color:rgba(241,231,214,.82);pointer-events:none}
-.cup.peek{transform:translate(-50%,-62%) rotate(-7deg)}
-.cup.open{transform:translate(-50%,-140%) rotate(-12deg);opacity:0;pointer-events:none}
-.cup.shake{animation:cupShake .75s linear}
-@keyframes cupShake{0%,100%{transform:translateX(-50%)}10%{transform:translate(-56%,-6%) rotate(-7deg)}25%{transform:translate(-44%,-2%) rotate(6deg)}40%{transform:translate(-57%,-8%) rotate(-8deg)}55%{transform:translate(-43%,-3%) rotate(7deg)}70%{transform:translate(-55%,-6%) rotate(-5deg)}85%{transform:translate(-46%,-2%) rotate(3deg)}}
+.ctl{display:flex;flex-direction:column;gap:10px}
+.seg{display:flex;justify-content:center;border:1px solid var(--line2);border-radius:999px;padding:4px;width:max-content;margin:0 auto}
+.seg button{padding:7px 18px;border-radius:999px;font-family:var(--serif);font-size:14.5px;letter-spacing:.16em;color:var(--muted);transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--gold-grad);color:#1a140c}
+.arena{position:relative;height:clamp(300px,94vw,410px);margin:0 -6px;touch-action:none}
+.scene{position:absolute;inset:0;perspective:860px;perspective-origin:50% 18%}
+.plane{position:absolute;left:50%;top:54%;transform-style:preserve-3d;transform:rotateX(40deg)}
+.org{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.felt{position:absolute;inset:0;border-radius:50%;container-type:inline-size;background:radial-gradient(circle at 50% 45%,#2c241b 0%,#18130e 58%,#0e0b08 100%);box-shadow:inset 0 0 0 2px rgba(216,185,130,.55),inset 0 0 0 9px #120e0b,inset 0 0 0 10px rgba(216,185,130,.22),inset 0 18px 40px rgba(0,0,0,.6)}
+.felt::after{content:"NO.5";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--latin);font-weight:600;font-size:13cqw;letter-spacing:.1em;color:rgba(216,185,130,.07)}
+.mk{position:absolute;width:0;height:0}
+.dice{transform-style:preserve-3d}
+.shd{position:absolute;border-radius:30%;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,.35) 60%,transparent);will-change:transform,opacity}
+.die3{position:absolute;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;border-radius:17%;background:linear-gradient(145deg,#fffdf6,#efe5d1 70%,#e2d5bc);box-shadow:inset 0 0 0 1px rgba(150,128,96,.45),inset -2px -3px 6px rgba(120,96,60,.18);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face svg{position:absolute;inset:0;width:100%;height:100%}
+.face i{position:absolute;inset:0;background:#1a120a;opacity:0;pointer-events:none}
+.core{position:absolute;inset:6%;background:#e8dcc5;border-radius:12%}
+.arena.covered .dice{visibility:hidden}
+.cupw{position:absolute;z-index:5;transform-origin:50% 100%;transition:transform .5s var(--ease),opacity .45s;cursor:grab;touch-action:none}
+.cupw .cupi{width:100%;height:100%;transform-origin:50% 90%}
+.cupw svg{width:100%;height:100%;display:block;filter:drop-shadow(0 26px 26px rgba(0,0,0,.75))}
+.cupw .hint{position:absolute;left:0;right:0;top:58%;text-align:center;font-family:var(--serif);font-size:14px;letter-spacing:.3em;color:rgba(241,231,214,.85);pointer-events:none;transition:opacity .3s}
+.cupw.peek{transform:translateY(-66%) rotate(-8deg)}
+.cupw.peek .hint{opacity:0}
+.cupw.open{transform:translateY(-150%) rotate(-14deg);opacity:0;pointer-events:none}
+.cupw.gone{display:none}
 .sum{border:1px solid var(--line);background:var(--card);padding:14px 12px 12px;animation:pop .45s var(--ease)}
-.sum-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px}
+.sum-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px;min-height:30px}
 .sum-h span{font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:var(--muted)}
+.sum-h span b{font-family:var(--latin);font-size:30px;font-weight:600;color:var(--gold);margin-left:8px;letter-spacing:0;vertical-align:-3px}
 .wild{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;color:var(--muted)}
 .sw{width:42px;height:24px;border-radius:999px;border:1px solid var(--line2);position:relative;transition:background .3s}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:transform .3s var(--ease),background .3s}
@@ -146,6 +162,10 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .cell.hot{border-color:var(--gold);background:rgba(216,185,130,.08)}
 .cell.hot b{color:var(--gold)}
 .acts{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.acts.one{grid-template-columns:1fr}
+.motion{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;letter-spacing:.14em;color:var(--muted)}
+.motion[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.motion svg{width:18px;height:18px}
 
 </style>
 </head>
@@ -186,9 +206,14 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 
   <main class="stage" id="stage">
 
-    <div class="dice-n">
-      <p class="lbl">骰子數量</p>
+    <div class="ctl">
+      <div class="seg" id="mode" role="group" aria-label="模式">
+        <button type="button" data-m="cup" aria-pressed="true">骰盅</button>
+        <button type="button" data-m="open" aria-pressed="false">直接擲</button>
+      </div>
       <div class="chips" id="cnt" role="group" aria-label="骰子數量">
+        <button class="chip" type="button" data-n="1" aria-pressed="false">1</button>
+        <button class="chip" type="button" data-n="2" aria-pressed="false">2</button>
         <button class="chip" type="button" data-n="3" aria-pressed="false">3</button>
         <button class="chip" type="button" data-n="4" aria-pressed="false">4</button>
         <button class="chip" type="button" data-n="5" aria-pressed="true">5</button>
@@ -196,34 +221,45 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
       </div>
     </div>
 
-    <div class="cup-area" id="area">
-      <div class="tray" id="tray" aria-live="polite"></div>
-      <div class="cup" id="cup" role="button" tabindex="0" aria-label="按住偷看骰子">
-        <svg viewBox="0 0 200 220" aria-hidden="true">
-          <defs>
-            <linearGradient id="cupG" x1="0" x2="1"><stop offset="0" stop-color="#1a1410"/><stop offset=".35" stop-color="#3a2c20"/><stop offset=".55" stop-color="#2a2018"/><stop offset="1" stop-color="#120e0b"/></linearGradient>
-            <linearGradient id="rimG" x1="0" x2="1"><stop offset="0" stop-color="#8a6a3e"/><stop offset=".45" stop-color="#f3deb1"/><stop offset=".6" stop-color="#d8b982"/><stop offset="1" stop-color="#8a6a3e"/></linearGradient>
-          </defs>
-          <path d="M42 12 Q100 0 158 12 L192 196 Q100 214 8 196 Z" fill="url(#cupG)"/>
-          <path d="M42 12 Q100 0 158 12" fill="none" stroke="url(#rimG)" stroke-width="3"/>
-          <path d="M8 196 Q100 214 192 196 L194 206 Q100 224 6 206 Z" fill="url(#rimG)"/>
-          <path d="M20 120 Q100 134 180 120" fill="none" stroke="rgba(216,185,130,.35)" stroke-width="1"/>
-          <path d="M14 152 Q100 168 186 152" fill="none" stroke="rgba(216,185,130,.5)" stroke-width="1.4"/>
-          <text x="100" y="92" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="30" font-weight="600" fill="#d8b982" letter-spacing="2">NO.5</text>
-        </svg>
-        <span class="hint" id="hint">按住偷看</span>
+    <div class="arena covered" id="arena" aria-live="polite">
+      <div class="scene">
+        <div class="plane" id="plane">
+          <div class="felt" id="felt"></div>
+          <div class="org">
+            <i class="mk" id="mk-l"></i><i class="mk" id="mk-r"></i><i class="mk" id="mk-f"></i><i class="mk" id="mk-b"></i>
+            <div class="dice" id="dice"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cupw" id="cup" role="button" tabindex="0" aria-label="按住偷看骰子">
+        <div class="cupi" id="cupi">
+          <svg viewBox="0 0 200 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="cupG" x1="0" x2="1"><stop offset="0" stop-color="#1a1410"/><stop offset=".35" stop-color="#3a2c20"/><stop offset=".55" stop-color="#2a2018"/><stop offset="1" stop-color="#120e0b"/></linearGradient>
+              <linearGradient id="rimG" x1="0" x2="1"><stop offset="0" stop-color="#8a6a3e"/><stop offset=".45" stop-color="#f3deb1"/><stop offset=".6" stop-color="#d8b982"/><stop offset="1" stop-color="#8a6a3e"/></linearGradient>
+            </defs>
+            <path d="M42 12 Q100 0 158 12 L192 196 Q100 214 8 196 Z" fill="url(#cupG)"/>
+            <path d="M42 12 Q100 0 158 12" fill="none" stroke="url(#rimG)" stroke-width="3"/>
+            <path d="M8 196 Q100 214 192 196 L194 206 Q100 224 6 206 Z" fill="url(#rimG)"/>
+            <path d="M20 120 Q100 134 180 120" fill="none" stroke="rgba(216,185,130,.35)" stroke-width="1"/>
+            <path d="M14 152 Q100 168 186 152" fill="none" stroke="rgba(216,185,130,.5)" stroke-width="1.4"/>
+            <text x="100" y="92" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="30" font-weight="600" fill="#d8b982" letter-spacing="2">NO.5</text>
+          </svg>
+          <span class="hint">按住偷看</span>
+        </div>
       </div>
     </div>
 
     <div class="sum" id="sum" hidden>
-      <div class="sum-h"><span>開骰結果</span><button class="wild" type="button" id="wild" role="switch" aria-checked="true"><i class="sw" aria-hidden="true"></i>1 點萬用</button></div>
+      <div class="sum-h"><span id="sum-t">開骰結果</span><button class="wild" type="button" id="wild" role="switch" aria-checked="true"><i class="sw" aria-hidden="true"></i>1 點萬用</button></div>
       <div class="cells" id="cells"></div>
     </div>
 
-    <div class="acts">
+    <div class="acts" id="acts">
       <button class="btn btn-gold" type="button" id="shake">搖骰</button>
       <button class="btn btn-ghost" type="button" id="open">開骰</button>
     </div>
+    <button class="motion" type="button" id="motion" aria-pressed="false" hidden><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M3 8.5c-1 2-1 5 0 7M21 8.5c1 2 1 5 0 7"/></svg><span>搖手機搖骰</span></button>
 
   </main>
 
@@ -240,24 +276,22 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 
 <template id="tpl-rules" data-title="遊戲規則">
 
-  <h4>準備</h4>
-  <p>每位玩家用自己的手機打開這一頁，當作自己的骰盅。各自按「搖骰」，再按住骰盅偷看自己的點數，不要給別人看到。</p>
-  <h4>喊數</h4>
-  <ol>
-    <li>從莊家開始輪流喊「幾個幾」，例如「三個 5」，意思是：全場加起來至少有三顆 5。</li>
-    <li>下一位只能喊得更大：個數更多（四個 2），或同個數但點數更大（三個 6）。</li>
-    <li>覺得對方在吹牛，就喊「開」。</li>
-  </ol>
-  <h4>開骰</h4>
-  <p>全員按「開骰」亮出點數，加總喊的那個點數：</p>
+  <h4>兩種模式</h4>
   <ul>
-    <li>數量<b>達到</b>喊的數字：喊「開」的人喝。</li>
-    <li>數量<b>不夠</b>：喊數的人喝。</li>
+    <li><b>骰盅</b>：吹牛骰用。按「搖骰」或直接搖手機，骰子會在骰盅裡真的碰撞翻滾，最後停下來朝上的那一面就是點數。按住骰盅偷看。</li>
+    <li><b>直接擲</b>：比大小、十八仔用。骰子直接擲到桌上，停下來自動算總點數。</li>
   </ul>
+  <h4>吹牛骰玩法</h4>
+  <ol>
+    <li>每位玩家用自己的手機開這一頁，搖骰後偷看自己的點數，不要給別人看到。</li>
+    <li>從莊家開始輪流喊「幾個幾」，例如「三個 5」，意思是全場至少有三顆 5。</li>
+    <li>下一位只能喊得更大：個數更多（四個 2），或同個數但點數更大（三個 6）。</li>
+    <li>覺得對方在吹牛就喊「開」。全員按「開骰」，數量達到喊的數字：喊開的人喝；不夠：喊數的人喝。</li>
+  </ol>
   <h4>1 點萬用</h4>
-  <p>1 點可以當任何點數。但只要有人喊過「幾個 1」，這一局 1 就不再萬用，記得把開骰結果上的「1 點萬用」關掉。</p>
-  <h4>常見加碼</h4>
-  <ul><li>喊「劈」：開骰後輸的人喝兩倍。被劈的人可以「反劈」，再翻倍。</li><li>一開場就喊到「全場骰子數一半以上」，叫「豹子」，大家自己約定加碼。</li></ul>
+  <p>1 點可以當任何點數。只要有人喊過「幾個 1」，這一局 1 就不再萬用，把開骰結果的「1 點萬用」關掉。</p>
+  <h4>搖手機搖骰</h4>
+  <p>點下方「搖手機搖骰」開啟（iPhone 會先詢問是否允許使用動作感應），之後拿著手機搖，停下來骰子就會落定。</p>
 
   <p class="note">不喝酒的朋友，可以用飲料或水代替。喝酒請量力而為，喝了不開車。</p>
 </template>
@@ -313,6 +347,8 @@ var Snd = (function(){
     rattle: function(){ for (var i = 0; i < 9; i++) setTimeout(function(){ noise(0.05, 0.35, 2600); }, i * 70 + rnd(30)); },
     boom: function(){ noise(1.1, 0.9, 700); tone(90, 0.8, 'sine', 0.5, 35); },
     flip: function(){ noise(0.08, 0.25, 4200); },
+    clack: function(v, muffled){ noise(0.03 + v * 0.03, Math.min(0.55, 0.08 + v * 0.5), muffled ? 1400 + rnd(500) : 3000 + rnd(1800)); },
+    thud: function(){ noise(0.18, 0.6, 380); tone(110, 0.16, 'sine', 0.35, 60); },
     get on(){ return on; },
     toggle: function(){ on = !on; store('no5-game-sound', on ? '1' : '0'); if (on) tone(660, 0.08, 'triangle', 0.12); return on; }
   };
@@ -367,79 +403,601 @@ var Sheet = (function(){
 </script>
 <script>
 /* ---------- game ---------- */
+/* Dice3D — a small rigid-body engine for cubic dice.
+ * Units: die edge = 1. World axes: x right, y away from the player (up the screen), z up.
+ * Each die is a unit cube (mass 1, isotropic inertia 1/6). Contacts are resolved with
+ * sequential impulses at the cube's corners against the table, the cylindrical wall
+ * (tray rim or dice-cup wall) and an optional ceiling (the cup's top). Dice collide with
+ * each other through vertex-in-box tests plus a centre-distance guard.
+ * The value is whatever face ends up on top, so the outcome comes from the simulation.
+ */
+var Dice3D = (function(){
+  var CORNERS = [[-.5,-.5,-.5],[.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5],[-.5,-.5,.5],[.5,-.5,.5],[-.5,.5,.5],[.5,.5,.5]];
+  var INV_I = 6;                    // 1 / (m * s^2 / 6) for a unit cube
+  var SUB = 1 / 600;                // fixed physics step
+  var P = {
+    G: 160,                         // gravity (die-lengths / s^2)
+    eFloor: .42, muFloor: .5,
+    eWall: .5, muWall: .25,
+    eDie: .36, muDie: .3,
+    eRestMin: 1.4,                  // below this approach speed contacts are inelastic
+    angDamp: .4, rollDamp: 3.2, slideDamp: 1.2,
+    restV: .14, restW: .32, restTime: .28, maxTime: 5.5
+  };
 
+  function randQ(r){
+    var u1 = r(), u2 = r(), u3 = r(), a = Math.sqrt(1 - u1), b = Math.sqrt(u1);
+    return [a * Math.sin(6.283185307 * u2), a * Math.cos(6.283185307 * u2), b * Math.sin(6.283185307 * u3), b * Math.cos(6.283185307 * u3)];
+  }
+  function qmul(a, b){
+    return [a[0]*b[0] - a[1]*b[1] - a[2]*b[2] - a[3]*b[3],
+            a[0]*b[1] + a[1]*b[0] + a[2]*b[3] - a[3]*b[2],
+            a[0]*b[2] - a[1]*b[3] + a[2]*b[0] + a[3]*b[1],
+            a[0]*b[3] + a[1]*b[2] - a[2]*b[1] + a[3]*b[0]];
+  }
+  function qnorm(q){ var l = Math.sqrt(q[0]*q[0] + q[1]*q[1] + q[2]*q[2] + q[3]*q[3]) || 1; q[0] /= l; q[1] /= l; q[2] /= l; q[3] /= l; }
+  function mat(q, M){
+    var w = q[0], x = q[1], y = q[2], z = q[3];
+    M[0] = 1 - 2*(y*y + z*z); M[1] = 2*(x*y - w*z);     M[2] = 2*(x*z + w*y);
+    M[3] = 2*(x*y + w*z);     M[4] = 1 - 2*(x*x + z*z); M[5] = 2*(y*z - w*x);
+    M[6] = 2*(x*z - w*y);     M[7] = 2*(y*z + w*x);     M[8] = 1 - 2*(x*x + y*y);
+  }
+  /* quaternion that puts face `f` on top, then a yaw */
+  var S2 = Math.SQRT1_2;
+  var FACE_Q = {1:[1,0,0,0], 6:[0,1,0,0], 2:[S2,0,-S2,0], 5:[S2,0,S2,0], 3:[S2,S2,0,0], 4:[S2,-S2,0,0]};
+  function uprightQ(f, yaw){ return qmul([Math.cos(yaw / 2), 0, 0, Math.sin(yaw / 2)], FACE_Q[f]); }
+
+  function Die(r){
+    this.p = [0, 0, .5]; this.v = [0, 0, 0]; this.w = [0, 0, 0];
+    this.q = randQ(r); this.M = new Array(9); mat(this.q, this.M);
+    this.rest = 0; this.touch = 0;
+  }
+  /* which face is up: +z→1, −z→6, +x→2, −x→5, +y→3, −y→4 (opposites sum to 7) */
+  Die.prototype.top = function(){
+    var M = this.M, ax = M[6], ay = M[7], az = M[8], A = Math.abs;
+    if (A(az) >= A(ax) && A(az) >= A(ay)) return az > 0 ? 1 : 6;
+    if (A(ax) >= A(ay)) return ax > 0 ? 2 : 5;
+    return ay > 0 ? 3 : 4;
+  };
+  Die.prototype.tilt = function(){ var M = this.M; return Math.max(Math.abs(M[6]), Math.abs(M[7]), Math.abs(M[8])); };
+  /* rotate the smallest amount that lays the top face exactly flat */
+  Die.prototype.snap = function(k){
+    var M = this.M, f = this.top(), c;
+    c = f === 1 ? [M[2], M[5], M[8]] : f === 6 ? [-M[2], -M[5], -M[8]] : f === 2 ? [M[0], M[3], M[6]] : f === 5 ? [-M[0], -M[3], -M[6]] : f === 3 ? [M[1], M[4], M[7]] : [-M[1], -M[4], -M[7]];
+    var ax = c[1], ay = -c[0], s = Math.sqrt(ax*ax + ay*ay);
+    if (s > 1e-9){
+      var ang = Math.atan2(s, c[2]) * (k == null ? 1 : k), h = ang / 2, sn = Math.sin(h) / s;
+      this.q = qmul([Math.cos(h), ax * sn, ay * sn, 0], this.q); qnorm(this.q); mat(this.q, this.M);
+    }
+    return f;
+  };
+
+  /* impulse between a die and a static surface; r = contact point − centre, n = surface normal */
+  function hitStatic(d, rx, ry, rz, nx, ny, nz, e, mu){
+    var v = d.v, w = d.w;
+    var ux = v[0] + w[1]*rz - w[2]*ry, uy = v[1] + w[2]*rx - w[0]*rz, uz = v[2] + w[0]*ry - w[1]*rx;
+    var vn = ux*nx + uy*ny + uz*nz;
+    if (vn >= 0) return 0;
+    var cx = ry*nz - rz*ny, cy = rz*nx - rx*nz, cz = rx*ny - ry*nx;
+    var j = -(1 + (vn < -P.eRestMin ? e : 0)) * vn / (1 + INV_I * (cx*cx + cy*cy + cz*cz));
+    v[0] += nx*j; v[1] += ny*j; v[2] += nz*j;
+    w[0] += INV_I*j*cx; w[1] += INV_I*j*cy; w[2] += INV_I*j*cz;
+    ux = v[0] + w[1]*rz - w[2]*ry; uy = v[1] + w[2]*rx - w[0]*rz; uz = v[2] + w[0]*ry - w[1]*rx;
+    vn = ux*nx + uy*ny + uz*nz;
+    var tx = ux - vn*nx, ty = uy - vn*ny, tz = uz - vn*nz, tl = Math.sqrt(tx*tx + ty*ty + tz*tz);
+    if (tl > 1e-7){
+      tx /= tl; ty /= tl; tz /= tl;
+      var sx = ry*tz - rz*ty, sy = rz*tx - rx*tz, sz = rx*ty - ry*tx;
+      var jt = -tl / (1 + INV_I * (sx*sx + sy*sy + sz*sz)), lim = mu * j;
+      if (jt < -lim) jt = -lim;
+      v[0] += tx*jt; v[1] += ty*jt; v[2] += tz*jt;
+      w[0] += INV_I*jt*sx; w[1] += INV_I*jt*sy; w[2] += INV_I*jt*sz;
+    }
+    return j;
+  }
+  /* impulse between two dice at world point c, normal n pushes a away from b */
+  function hitPair(a, b, cx, cy, cz, nx, ny, nz){
+    var rax = cx - a.p[0], ray = cy - a.p[1], raz = cz - a.p[2];
+    var rbx = cx - b.p[0], rby = cy - b.p[1], rbz = cz - b.p[2];
+    var va = a.v, wa = a.w, vb = b.v, wb = b.w;
+    var ux = (va[0] + wa[1]*raz - wa[2]*ray) - (vb[0] + wb[1]*rbz - wb[2]*rby);
+    var uy = (va[1] + wa[2]*rax - wa[0]*raz) - (vb[1] + wb[2]*rbx - wb[0]*rbz);
+    var uz = (va[2] + wa[0]*ray - wa[1]*rax) - (vb[2] + wb[0]*rby - wb[1]*rbx);
+    var vn = ux*nx + uy*ny + uz*nz;
+    if (vn >= 0) return 0;
+    var cax = ray*nz - raz*ny, cay = raz*nx - rax*nz, caz = rax*ny - ray*nx;
+    var cbx = rby*nz - rbz*ny, cby = rbz*nx - rbx*nz, cbz = rbx*ny - rby*nx;
+    var j = -(1 + (vn < -P.eRestMin ? P.eDie : 0)) * vn / (2 + INV_I * (cax*cax + cay*cay + caz*caz + cbx*cbx + cby*cby + cbz*cbz));
+    va[0] += nx*j; va[1] += ny*j; va[2] += nz*j; vb[0] -= nx*j; vb[1] -= ny*j; vb[2] -= nz*j;
+    wa[0] += INV_I*j*cax; wa[1] += INV_I*j*cay; wa[2] += INV_I*j*caz;
+    wb[0] -= INV_I*j*cbx; wb[1] -= INV_I*j*cby; wb[2] -= INV_I*j*cbz;
+    /* friction */
+    ux = (va[0] + wa[1]*raz - wa[2]*ray) - (vb[0] + wb[1]*rbz - wb[2]*rby);
+    uy = (va[1] + wa[2]*rax - wa[0]*raz) - (vb[1] + wb[2]*rbx - wb[0]*rbz);
+    uz = (va[2] + wa[0]*ray - wa[1]*rax) - (vb[2] + wb[0]*rby - wb[1]*rbx);
+    vn = ux*nx + uy*ny + uz*nz;
+    var tx = ux - vn*nx, ty = uy - vn*ny, tz = uz - vn*nz, tl = Math.sqrt(tx*tx + ty*ty + tz*tz);
+    if (tl > 1e-7){
+      tx /= tl; ty /= tl; tz /= tl;
+      var sax = ray*tz - raz*ty, say = raz*tx - rax*tz, saz = rax*ty - ray*tx;
+      var sbx = rby*tz - rbz*ty, sby = rbz*tx - rbx*tz, sbz = rbx*ty - rby*tx;
+      var jt = -tl / (2 + INV_I * (sax*sax + say*say + saz*saz + sbx*sbx + sby*sby + sbz*sbz)), lim = P.muDie * j;
+      if (jt < -lim) jt = -lim;
+      va[0] += tx*jt; va[1] += ty*jt; va[2] += tz*jt; vb[0] -= tx*jt; vb[1] -= ty*jt; vb[2] -= tz*jt;
+      wa[0] += INV_I*jt*sax; wa[1] += INV_I*jt*say; wa[2] += INV_I*jt*saz;
+      wb[0] -= INV_I*jt*sbx; wb[1] -= INV_I*jt*sby; wb[2] -= INV_I*jt*sbz;
+    }
+    return j;
+  }
+  /* corners of `a` that are inside cube `b` */
+  function vertexBox(a, b, out){
+    var Ma = a.M, Mb = b.M, hit = 0;
+    for (var i = 0; i < 8; i++){
+      var l = CORNERS[i];
+      var cx = a.p[0] + Ma[0]*l[0] + Ma[1]*l[1] + Ma[2]*l[2];
+      var cy = a.p[1] + Ma[3]*l[0] + Ma[4]*l[1] + Ma[5]*l[2];
+      var cz = a.p[2] + Ma[6]*l[0] + Ma[7]*l[1] + Ma[8]*l[2];
+      var dx = cx - b.p[0], dy = cy - b.p[1], dz = cz - b.p[2];
+      var lx = Mb[0]*dx + Mb[3]*dy + Mb[6]*dz, ly = Mb[1]*dx + Mb[4]*dy + Mb[7]*dz, lz = Mb[2]*dx + Mb[5]*dy + Mb[8]*dz;
+      var px = .5 - Math.abs(lx), py = .5 - Math.abs(ly), pz = .5 - Math.abs(lz);
+      if (px <= 0 || py <= 0 || pz <= 0) continue;
+      var nx, ny, nz, pen;
+      if (px <= py && px <= pz){ pen = px; var s = lx > 0 ? 1 : -1; nx = Mb[0]*s; ny = Mb[3]*s; nz = Mb[6]*s; }
+      else if (py <= pz){ pen = py; s = ly > 0 ? 1 : -1; nx = Mb[1]*s; ny = Mb[4]*s; nz = Mb[7]*s; }
+      else { pen = pz; s = lz > 0 ? 1 : -1; nx = Mb[2]*s; ny = Mb[5]*s; nz = Mb[8]*s; }
+      var k = Math.min(pen, .2) * .5;
+      a.p[0] += nx*k; a.p[1] += ny*k; a.p[2] += nz*k; b.p[0] -= nx*k; b.p[1] -= ny*k; b.p[2] -= nz*k;
+      out.j = Math.max(out.j, hitPair(a, b, cx, cy, cz, nx, ny, nz)); hit++;
+    }
+    return hit;
+  }
+
+  /* edges of `a` that pass through cube `b` with both ends outside it (crossed edges) */
+  var EDGES = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  function edgeBox(a, b, out){
+    var Ma = a.M, Mb = b.M, L = [], i;
+    for (i = 0; i < 8; i++){
+      var l = CORNERS[i];
+      var dx = a.p[0] + Ma[0]*l[0] + Ma[1]*l[1] + Ma[2]*l[2] - b.p[0];
+      var dy = a.p[1] + Ma[3]*l[0] + Ma[4]*l[1] + Ma[5]*l[2] - b.p[1];
+      var dz = a.p[2] + Ma[6]*l[0] + Ma[7]*l[1] + Ma[8]*l[2] - b.p[2];
+      L.push([Mb[0]*dx + Mb[3]*dy + Mb[6]*dz, Mb[1]*dx + Mb[4]*dy + Mb[7]*dz, Mb[2]*dx + Mb[5]*dy + Mb[8]*dz]);
+    }
+    for (i = 0; i < 12; i++){
+      var A0 = L[EDGES[i][0]], A1 = L[EDGES[i][1]];
+      if (Math.abs(A0[0]) < .5 && Math.abs(A0[1]) < .5 && Math.abs(A0[2]) < .5) continue;
+      if (Math.abs(A1[0]) < .5 && Math.abs(A1[1]) < .5 && Math.abs(A1[2]) < .5) continue;
+      var t0 = 0, t1 = 1, ok = true;
+      for (var k = 0; k < 3 && ok; k++){
+        var d = A1[k] - A0[k];
+        if (Math.abs(d) < 1e-9){ if (Math.abs(A0[k]) >= .5) ok = false; }
+        else {
+          var ta = (-.5 - A0[k]) / d, tb = (.5 - A0[k]) / d;
+          if (ta > tb){ var tt = ta; ta = tb; tb = tt; }
+          if (ta > t0) t0 = ta; if (tb < t1) t1 = tb; if (t0 >= t1) ok = false;
+        }
+      }
+      if (!ok) continue;
+      var tm = (t0 + t1) / 2, mx = A0[0] + (A1[0] - A0[0]) * tm, my = A0[1] + (A1[1] - A0[1]) * tm, mz = A0[2] + (A1[2] - A0[2]) * tm;
+      var px = .5 - Math.abs(mx), py = .5 - Math.abs(my), pz = .5 - Math.abs(mz), nx, ny, nz, pen, s;
+      if (px <= py && px <= pz){ pen = px; s = mx > 0 ? 1 : -1; nx = Mb[0]*s; ny = Mb[3]*s; nz = Mb[6]*s; }
+      else if (py <= pz){ pen = py; s = my > 0 ? 1 : -1; nx = Mb[1]*s; ny = Mb[4]*s; nz = Mb[7]*s; }
+      else { pen = pz; s = mz > 0 ? 1 : -1; nx = Mb[2]*s; ny = Mb[5]*s; nz = Mb[8]*s; }
+      var cx = b.p[0] + Mb[0]*mx + Mb[1]*my + Mb[2]*mz, cy = b.p[1] + Mb[3]*mx + Mb[4]*my + Mb[5]*mz, cz = b.p[2] + Mb[6]*mx + Mb[7]*my + Mb[8]*mz;
+      var kk = Math.min(pen, .2) * .5;
+      a.p[0] += nx*kk; a.p[1] += ny*kk; a.p[2] += nz*kk; b.p[0] -= nx*kk; b.p[1] -= ny*kk; b.p[2] -= nz*kk;
+      out.j = Math.max(out.j, hitPair(a, b, cx, cy, cz, nx, ny, nz));
+    }
+  }
+
+  /* separating-axis test between two cubes (15 axes). Gives the axis of least overlap,
+     handles dice lying side by side with coplanar faces, and returns one contact point
+     midway between the two closest features. */
+  function satPair(A, B, out){
+    var Ma = A.M, Mb = B.M;
+    var ax = [[Ma[0], Ma[3], Ma[6]], [Ma[1], Ma[4], Ma[7]], [Ma[2], Ma[5], Ma[8]]];
+    var bx = [[Mb[0], Mb[3], Mb[6]], [Mb[1], Mb[4], Mb[7]], [Mb[2], Mb[5], Mb[8]]];
+    var dx = A.p[0] - B.p[0], dy = A.p[1] - B.p[1], dz = A.p[2] - B.p[2];
+    var best = 1e9, depth = 0, nx = 0, ny = 0, nz = 0;
+    function test(x, y, z, bias){
+      var l = Math.sqrt(x*x + y*y + z*z); if (l < 1e-6) return true;
+      x /= l; y /= l; z /= l;
+      var rA = .5 * (Math.abs(ax[0][0]*x + ax[0][1]*y + ax[0][2]*z) + Math.abs(ax[1][0]*x + ax[1][1]*y + ax[1][2]*z) + Math.abs(ax[2][0]*x + ax[2][1]*y + ax[2][2]*z));
+      var rB = .5 * (Math.abs(bx[0][0]*x + bx[0][1]*y + bx[0][2]*z) + Math.abs(bx[1][0]*x + bx[1][1]*y + bx[1][2]*z) + Math.abs(bx[2][0]*x + bx[2][1]*y + bx[2][2]*z));
+      var dist = dx*x + dy*y + dz*z, o = rA + rB - Math.abs(dist);
+      if (o <= 0) return false;
+      if (o * bias < best){ best = o * bias; depth = o; if (dist >= 0){ nx = x; ny = y; nz = z; } else { nx = -x; ny = -y; nz = -z; } }
+      return true;
+    }
+    var i, j;
+    for (i = 0; i < 3; i++) if (!test(ax[i][0], ax[i][1], ax[i][2], 1)) return;
+    for (i = 0; i < 3; i++) if (!test(bx[i][0], bx[i][1], bx[i][2], 1)) return;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++){
+      var u = ax[i], v = bx[j];
+      if (!test(u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0], 1.1)) return;
+    }
+    /* closest features: A's corners deepest toward B, B's corners deepest toward A */
+    var ca = support(A, ax, -nx, -ny, -nz), cb = support(B, bx, nx, ny, nz);
+    var cx = (ca[0] + cb[0]) / 2, cy = (ca[1] + cb[1]) / 2, cz = (ca[2] + cb[2]) / 2;
+    var k = Math.min(depth, .25) * .5;
+    A.p[0] += nx*k; A.p[1] += ny*k; A.p[2] += nz*k; B.p[0] -= nx*k; B.p[1] -= ny*k; B.p[2] -= nz*k;
+    out.j = Math.max(out.j, hitPair(A, B, cx, cy, cz, nx, ny, nz));
+  }
+  function support(D, ax, x, y, z){
+    var best = -1e9, pts = [], i;
+    for (i = 0; i < 8; i++){
+      var l = CORNERS[i];
+      var px = D.p[0] + ax[0][0]*l[0] + ax[1][0]*l[1] + ax[2][0]*l[2];
+      var py = D.p[1] + ax[0][1]*l[0] + ax[1][1]*l[1] + ax[2][1]*l[2];
+      var pz = D.p[2] + ax[0][2]*l[0] + ax[1][2]*l[1] + ax[2][2]*l[2];
+      var pr = px*x + py*y + pz*z;
+      pts.push([px, py, pz, pr]); if (pr > best) best = pr;
+    }
+    var sx = 0, sy = 0, sz = 0, c = 0;
+    for (i = 0; i < 8; i++) if (pts[i][3] > best - .03){ sx += pts[i][0]; sy += pts[i][1]; sz += pts[i][2]; c++; }
+    return [sx / c, sy / c, sz / c];
+  }
+
+  function World(opt){
+    opt = opt || {};
+    this.rand = opt.rand || Math.random;
+    this.R = opt.R || 3;            // wall radius
+    this.H = opt.H || Infinity;     // ceiling height
+    this.acc = [0, 0, 0];           // pseudo acceleration (inside a moving cup)
+    this.dice = [];
+    this.t = 0; this.settled = true; this.impact = 0;
+  }
+  World.prototype.setCount = function(n){
+    this.dice = []; for (var i = 0; i < n; i++) this.dice.push(new Die(this.rand));
+    this.place();
+  };
+  /* lay dice flat at random, non-overlapping spots (fair: random face, random yaw) */
+  World.prototype.place = function(){
+    var r = this.rand, lim = Math.max(.4, this.R - .78), pts = [];
+    this.dice.forEach(function(d){
+      var x, y, ok, tries = 0;
+      do {
+        var a = r() * 6.283185307, rr = Math.sqrt(r()) * lim; x = Math.cos(a) * rr; y = Math.sin(a) * rr; ok = true;
+        for (var i = 0; i < pts.length; i++) if ((pts[i][0] - x) * (pts[i][0] - x) + (pts[i][1] - y) * (pts[i][1] - y) < 1.6) { ok = false; break; }
+      } while (!ok && ++tries < 400);
+      pts.push([x, y]);
+      d.p = [x, y, .5]; d.v = [0, 0, 0]; d.w = [0, 0, 0];
+      d.q = uprightQ(1 + Math.floor(r() * 6), r() * 6.283185307); mat(d.q, d.M); d.rest = 1;
+    });
+    this.settled = true;
+  };
+  /* throw across an open tray, from the player's side */
+  World.prototype.throwOpen = function(){
+    var r = this.rand, R = this.R, n = this.dice.length;
+    this.dice.forEach(function(d, i){
+      d.p = [(i - (n - 1) / 2) * 1.15 + (r() - .5) * .4, -R + 1 + r() * .5, 1.2 + r() * 1.4];
+      d.v = [(r() - .5) * 8 - d.p[0] * .8, 9 + r() * 7, 2 + r() * 5];
+      d.w = [(r() - .5) * 60, (r() - .5) * 60, (r() - .5) * 40];
+      d.q = randQ(r); mat(d.q, d.M); d.rest = 0;
+    });
+    this.wake();
+  };
+  World.prototype.wake = function(){ this.t = 0; this.settled = false; this.dice.forEach(function(d){ d.rest = 0; }); };
+  World.prototype.kick = function(s){
+    var r = this.rand;
+    this.dice.forEach(function(d){
+      d.v[0] += (r() - .5) * s; d.v[1] += (r() - .5) * s; d.v[2] += r() * s * .6;
+      d.w[0] += (r() - .5) * s * 6; d.w[1] += (r() - .5) * s * 6; d.w[2] += (r() - .5) * s * 4;
+    });
+    this.wake();
+  };
+
+  World.prototype.step = function(){
+    var dt = SUB, dice = this.dice, R = this.R, H = this.H, acc = this.acc, G = P.G;
+    var angF = Math.exp(-P.angDamp * dt), rollF = Math.exp(-P.rollDamp * dt), slideF = Math.exp(-P.slideDamp * dt);
+    var imp = { j: 0 };
+    for (var n = 0; n < dice.length; n++){
+      var d = dice[n], p = d.p, v = d.v, w = d.w, q = d.q;
+      v[0] += acc[0] * dt; v[1] += acc[1] * dt; v[2] += (acc[2] - G) * dt;
+      w[0] *= angF; w[1] *= angF; w[2] *= angF;
+      if (d.touch){ w[0] *= rollF; w[1] *= rollF; w[2] *= rollF; v[0] *= slideF; v[1] *= slideF; }
+      p[0] += v[0] * dt; p[1] += v[1] * dt; p[2] += v[2] * dt;
+      var hx = .5 * dt * w[0], hy = .5 * dt * w[1], hz = .5 * dt * w[2];
+      var q0 = q[0], q1 = q[1], q2 = q[2], q3 = q[3];
+      q[0] = q0 - hx*q1 - hy*q2 - hz*q3; q[1] = q1 + hx*q0 + hy*q3 - hz*q2;
+      q[2] = q2 + hy*q0 + hz*q1 - hx*q3; q[3] = q3 + hz*q0 + hx*q2 - hy*q1;
+      qnorm(q); mat(q, d.M);
+      var M = d.M, touch = 0;
+      for (var it = 0; it < 2; it++){
+        var penZ = 0, penTop = 0, wallX = 0, wallY = 0, wallPen = 0; touch = 0;
+        for (var i = 0; i < 8; i++){
+          var l = CORNERS[i];
+          var rx = M[0]*l[0] + M[1]*l[1] + M[2]*l[2], ry = M[3]*l[0] + M[4]*l[1] + M[5]*l[2], rz = M[6]*l[0] + M[7]*l[1] + M[8]*l[2];
+          var cx = p[0] + rx, cy = p[1] + ry, cz = p[2] + rz;
+          if (cz < .02) touch++;
+          if (cz < 0){ if (-cz > penZ) penZ = -cz; imp.j = Math.max(imp.j, hitStatic(d, rx, ry, rz, 0, 0, 1, P.eFloor, P.muFloor)); }
+          if (cz > H){ if (cz - H > penTop) penTop = cz - H; imp.j = Math.max(imp.j, hitStatic(d, rx, ry, rz, 0, 0, -1, P.eWall, P.muWall)); }
+          var r2 = cx*cx + cy*cy;
+          if (r2 > R*R){
+            var dd = Math.sqrt(r2), nx = -cx / dd, ny = -cy / dd;
+            if (dd - R > wallPen){ wallPen = dd - R; wallX = nx; wallY = ny; }
+            imp.j = Math.max(imp.j, hitStatic(d, rx, ry, rz, nx, ny, 0, P.eWall, P.muWall));
+          }
+        }
+        if (penZ) p[2] += penZ * .9;
+        if (penTop) p[2] -= penTop * .9;
+        if (wallPen){ p[0] += wallX * wallPen * .9; p[1] += wallY * wallPen * .9; }
+      }
+      d.touch = touch;
+      /* static friction: a die lying flat and barely moving stops jittering */
+      if (touch >= 4 && Math.max(Math.abs(M[6]), Math.abs(M[7]), Math.abs(M[8])) > .998 && v[0]*v[0] + v[1]*v[1] + v[2]*v[2] < .09 && w[0]*w[0] + w[1]*w[1] + w[2]*w[2] < .25){
+        v[0] *= .96; v[1] *= .96; w[0] *= .96; w[1] *= .96; w[2] *= .96;
+      }
+    }
+    for (var a = 0; a < dice.length; a++) for (var b = a + 1; b < dice.length; b++){
+      var A = dice[a], B = dice[b];
+      var dx = B.p[0] - A.p[0], dy = B.p[1] - A.p[1], dz = B.p[2] - A.p[2], dist2 = dx*dx + dy*dy + dz*dz;
+      if (dist2 > 3.1) continue;
+      satPair(A, B, imp);
+    }
+    if (imp.j > this.impact) this.impact = imp.j;
+    this.t += dt;
+  };
+  /* advance by a frame's worth of time; returns true once everything is at rest */
+  World.prototype.update = function(frameDt){
+    if (this.settled) return true;
+    var n = Math.max(1, Math.round(Math.min(frameDt, 1 / 20) / SUB));
+    for (var i = 0; i < n; i++) this.step();
+    var calm = !(this.acc[0] || this.acc[1] || this.acc[2]), all = true, dt = n * SUB;
+    for (var k = 0; k < this.dice.length; k++){
+      var d = this.dice[k], v = d.v, w = d.w;
+      var still = calm && d.touch >= 3 && v[0]*v[0] + v[1]*v[1] + v[2]*v[2] < P.restV * P.restV && w[0]*w[0] + w[1]*w[1] + w[2]*w[2] < P.restW * P.restW;
+      /* cocked or stacked die (leaning on / lying on another): nudge it off, like tapping the table */
+      var sp2 = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
+      if (calm && (d.tilt() < .985 || d.p[2] > .8) && sp2 < 2.5) d.stuck = (d.stuck || 0) + dt; else d.stuck = 0;
+      if (d.stuck > .45){
+        var below = null, bd = 9;
+        for (var m = 0; m < this.dice.length; m++){ var o = this.dice[m]; if (o === d) continue; var dd2 = (o.p[0]-d.p[0])*(o.p[0]-d.p[0]) + (o.p[1]-d.p[1])*(o.p[1]-d.p[1]); if (dd2 < bd){ bd = dd2; below = o; } }
+        var ex = below ? d.p[0] - below.p[0] : this.rand() - .5, ey = below ? d.p[1] - below.p[1] : this.rand() - .5, el = Math.sqrt(ex*ex + ey*ey) || 1;
+        if (Math.sqrt(d.p[0]*d.p[0] + d.p[1]*d.p[1]) > this.R - 1.1){ ex = -d.p[0]; ey = -d.p[1]; el = Math.sqrt(ex*ex + ey*ey) || 1; }
+        var tw = (this.rand() - .5) * 1.4, ca = Math.cos(tw), sa = Math.sin(tw), nxx = (ex * ca - ey * sa) / el, nyy = (ex * sa + ey * ca) / el;
+        v[0] += nxx * 2.8; v[1] += nyy * 2.8; v[2] += 1.5; w[0] += (this.rand() - .5) * 6; w[1] += (this.rand() - .5) * 6;
+        d.stuck = 0; still = false;
+      }
+      d.rest = still ? d.rest + dt : 0;
+      if (d.rest < P.restTime) all = false;
+    }
+    if (calm && (all || this.t > P.maxTime)) this.finish();
+    return this.settled;
+  };
+  World.prototype.finish = function(){
+    this.dice.forEach(function(d){ d.snap(); d.p[2] = .5; d.v = [0, 0, 0]; d.w = [0, 0, 0]; d.rest = 1; });
+    this.settled = true;
+  };
+  World.prototype.values = function(){ return this.dice.map(function(d){ return d.top(); }); };
+
+  return { World: World, P: P, SUB: SUB, uprightQ: uprightQ };
+})();
+
+
+/* ---------- rendering ---------- */
 var PIPS = {1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[30,30],[70,30],[30,70],[70,70]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[30,24],[70,24],[30,50],[70,50],[30,76],[70,76]]};
-function dieSVG(v){
-  var red = (v === 1 || v === 4), r = v === 1 ? 14 : 9, s = '';
-  PIPS[v].forEach(function(p){ s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + (red ? '#c8372d' : '#1d1712') + '"/><circle cx="' + (p[0] - r * .3) + '" cy="' + (p[1] - r * .35) + '" r="' + (r * .32) + '" fill="rgba(255,255,255,.25)"/>'; });
-  return '<svg viewBox="0 0 100 100"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2d6c0"/></linearGradient></defs><rect x="3" y="3" width="94" height="94" rx="20" fill="url(#dg)" stroke="#b9a684" stroke-width="2"/>' + s + '</svg>';
+function pipsInner(v){
+  var red = (v === 1 || v === 4), r = v === 1 ? 13 : 8.6, s = '';
+  PIPS[v].forEach(function(p){ s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + (red ? '#c4342a' : '#1f1812') + '"/><circle cx="' + (p[0] - r * .28) + '" cy="' + (p[1] - r * .32) + '" r="' + (r * .3) + '" fill="rgba(255,255,255,.22)"/>'; });
+  return s;
 }
-var n = +(store('no5-dice-n') || 5), dice = [], state = 'covered', wild = true;
-var tray = $('#tray'), cup = $('#cup'), sum = $('#sum'), cells = $('#cells'), hint = $('#hint');
-var btnShake = $('#shake'), btnOpen = $('#open');
+function pipsSVG(v){ return '<svg viewBox="0 0 100 100" aria-hidden="true">' + pipsInner(v) + '</svg>'; }
+function dieSVG(v){ return '<svg viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="20" fill="#f6efe1" stroke="#b9a684" stroke-width="2"/>' + pipsInner(v) + '</svg>'; }
+/* faces in CSS space (physics y is flipped): [value, transform, matrix column of its normal, sign] */
+var FACES = [[1, 'translateZ(H)', 2, 1], [6, 'rotateY(180deg) translateZ(H)', 2, -1], [2, 'rotateY(90deg) translateZ(H)', 0, 1],
+             [5, 'rotateY(-90deg) translateZ(H)', 0, -1], [3, 'rotateX(90deg) translateZ(H)', 1, 1], [4, 'rotateX(-90deg) translateZ(H)', 1, -1]];
+var LIGHT = (function(){ var l = [-.42, -.38, .82], m = Math.sqrt(l[0]*l[0] + l[1]*l[1] + l[2]*l[2]); return [l[0] / m, l[1] / m, l[2] / m]; })();
 
-function paintCount(){ $$('#cnt .chip').forEach(function(c){ c.setAttribute('aria-pressed', +c.dataset.n === n ? 'true' : 'false'); }); }
-function roll(){ dice = []; for (var i = 0; i < n; i++) dice.push(1 + rnd(6)); }
-function drawDice(){
-  tray.innerHTML = dice.map(function(v){ return '<span class="die" style="transform:rotate(' + (rnd(40) - 20) + 'deg) translateY(' + (rnd(8) - 4) + 'px)">' + dieSVG(v) + '</span>'; }).join('');
-  tray.setAttribute('aria-label', state === 'open' ? '點數：' + dice.join('、') : '骰子已蓋住');
-}
-function drawSum(){
-  var c = [0,0,0,0,0,0,0]; dice.forEach(function(v){ c[v]++; });
-  var best = 0, vals = [];
-  for (var f = 1; f <= 6; f++){ var k = c[f] + (wild && f > 1 ? c[1] : 0); vals.push(k); if (k > best) best = k; }
-  cells.innerHTML = vals.map(function(k, i){
-    var f = i + 1;
-    return '<div class="cell' + (k === best && k > 0 ? ' hot' : '') + '">' + dieSVG(f) + '<b><small>×</small>' + k + '</b></div>';
-  }).join('');
-  $('#wild').setAttribute('aria-checked', wild ? 'true' : 'false');
-}
-function setState(s){
-  state = s;
-  cup.classList.toggle('open', s === 'open');
-  cup.classList.remove('peek');
-  sum.hidden = s !== 'open';
-  btnOpen.textContent = s === 'open' ? '蓋回去' : '開骰';
-  hint.textContent = '按住偷看';
-  if (s === 'open') drawSum();
-  drawDice();
-}
-function doShake(){
-  Snd.unlock();
-  if (state === 'open'){ setState('covered'); }
-  btnShake.disabled = btnOpen.disabled = true;
-  cup.classList.remove('shake'); void cup.offsetWidth; cup.classList.add('shake');
-  Snd.rattle(); buzz([30, 40, 30, 40, 30, 40, 30]);
-  setTimeout(function(){
-    roll(); drawDice(); cup.classList.remove('shake');
-    btnShake.disabled = btnOpen.disabled = false;
-    toast('搖好了，按住骰盅偷看', 1500);
-  }, 760);
-}
-btnShake.addEventListener('click', doShake);
-btnOpen.addEventListener('click', function(){
-  if (state === 'open'){ setState('covered'); Snd.tap(); return; }
-  setState('open'); Snd.ok(); buzz(40);
-});
-$('#wild').addEventListener('click', function(){ wild = !wild; drawSum(); Snd.tap(); });
-$$('#cnt .chip').forEach(function(c){
-  c.addEventListener('click', function(){ n = +c.dataset.n; store('no5-dice-n', n); paintCount(); roll(); setState('covered'); Snd.tap(); });
-});
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var arena = $('#arena'), plane = $('#plane'), felt = $('#felt'), diceEl = $('#dice'), cup = $('#cup'), cupi = $('#cupi');
+var TRAY = 3.3, H_CUP = 2.6;
+var mode = store('no5-dice-mode') === 'open' ? 'open' : 'cup';
+var n = Math.min(6, Math.max(1, +(store('no5-dice-n') || 5)));
+var world = new Dice3D.World({ R: TRAY });
+var sc = 48, els = [], running = false, last = 0, shakeT = -1, shakeSrc = '', lastStrong = 0, cupState = 'down', lastClack = 0, lastBuzz = 0, wild = true;
 
-/* hold to peek */
+function cupR(){ return n >= 5 ? 2.5 : n >= 3 ? 2.2 : 1.9; }
+function configure(){ world.R = mode === 'cup' ? cupR() : TRAY; world.H = mode === 'cup' ? H_CUP : Infinity; }
+function build(){
+  var W = arena.clientWidth;
+  sc = Math.max(30, Math.min(58, Math.floor(W * 0.94 / (2 * (TRAY + .2))), Math.floor(arena.clientHeight / 7.6)));
+  var fr = (TRAY + .2) * sc;
+  plane.style.width = plane.style.height = (2 * fr) + 'px'; plane.style.marginLeft = plane.style.marginTop = (-fr) + 'px';
+  var R = cupR();
+  [['#mk-l', -R, 0], ['#mk-r', R, 0], ['#mk-f', 0, -R], ['#mk-b', 0, R]].forEach(function(m){ $(m[0]).style.transform = 'translate3d(' + (m[1] * sc) + 'px,' + (-m[2] * sc) + 'px,0)'; });
+  var S = sc, h = S / 2, html = '';
+  for (var i = 0; i < world.dice.length; i++){
+    html += '<div class="shd" style="width:' + (S * 1.3) + 'px;height:' + (S * 1.3) + 'px;left:' + (-S * .65) + 'px;top:' + (-S * .65) + 'px"></div>';
+    html += '<div class="die3" style="width:' + S + 'px;height:' + S + 'px;left:' + (-h) + 'px;top:' + (-h) + 'px">' +
+      '<div class="core"></div><div class="core" style="transform:rotateX(90deg)"></div><div class="core" style="transform:rotateY(90deg)"></div>' +
+      FACES.map(function(f){ return '<div class="face" style="transform:' + f[1].replace('H', h + 'px') + '">' + pipsSVG(f[0]) + '<i></i></div>'; }).join('') + '</div>';
+  }
+  diceEl.innerHTML = html;
+  els = [];
+  var shd = $$('.shd', diceEl), cubes = $$('.die3', diceEl);
+  for (var k = 0; k < cubes.length; k++) els.push({ s: shd[k], c: cubes[k], f: $$('.face i', cubes[k]) });
+  render(); placeCup();
+}
+function render(){
+  for (var i = 0; i < world.dice.length; i++){
+    var d = world.dice[i], M = d.M, e = els[i]; if (!e) continue;
+    var x = d.p[0] * sc, y = -d.p[1] * sc, z = d.p[2] * sc;
+    e.c.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,' + z.toFixed(2) + 'px) matrix3d(' +
+      M[0].toFixed(5) + ',' + (-M[3]).toFixed(5) + ',' + M[6].toFixed(5) + ',0,' + (-M[1]).toFixed(5) + ',' + M[4].toFixed(5) + ',' + (-M[7]).toFixed(5) + ',0,' + M[2].toFixed(5) + ',' + (-M[5]).toFixed(5) + ',' + M[8].toFixed(5) + ',0,0,0,0,1)';
+    var hgt = Math.max(0, d.p[2] - .5), sh = 1 + hgt * .22;
+    e.s.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,1px) scale(' + sh.toFixed(3) + ')';
+    e.s.style.opacity = Math.max(.12, .95 - hgt * .3).toFixed(2);
+    for (var k = 0; k < 6; k++){
+      var f = FACES[k], c = f[2], s = f[3];
+      var lam = s * (M[c] * LIGHT[0] + M[3 + c] * LIGHT[1] + M[6 + c] * LIGHT[2]);
+      e.f[k].style.opacity = (0.5 * (1 - Math.max(0, lam))).toFixed(3);
+    }
+  }
+}
+function placeCup(){
+  var a = arena.getBoundingClientRect(), L = $('#mk-l').getBoundingClientRect(), R = $('#mk-r').getBoundingClientRect(), F = $('#mk-f').getBoundingClientRect();
+  var w = (R.left - L.left) * 1.2, cx = (R.left + L.left) / 2 - a.left, h = w * 1.1, bottom = F.top - a.top + w * .06;
+  cup.style.left = (cx - w / 2) + 'px'; cup.style.top = (bottom - h) + 'px'; cup.style.width = w + 'px'; cup.style.height = h + 'px';
+}
+
+/* ---------- loop ---------- */
+function start(){ if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+function synth(t){
+  var om = 2 * Math.PI * 7, A = 950;
+  return [-A * Math.sin(om * t), -A * .8 * Math.sin(1.31 * om * t + 1.1), -A * .55 * Math.sin(1.97 * om * t + .4)];
+}
+function frame(now){
+  var dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (shakeT >= 0){
+    shakeT += dt;
+    if (shakeSrc === 'button'){ world.acc = synth(shakeT); if (shakeT > .95) endShake(); }
+    else if (now - lastStrong > 380) endShake();
+    if (shakeT >= 0){
+      var a = world.acc, k = .012;
+      cupi.style.transform = 'translate(' + Math.max(-14, Math.min(14, -a[0] * k)).toFixed(1) + 'px,' + Math.max(-12, Math.min(12, a[1] * k * .6 - Math.abs(a[2]) * k * .4)).toFixed(1) + 'px) rotate(' + Math.max(-7, Math.min(7, -a[0] * k * .5)).toFixed(1) + 'deg)';
+    }
+  }
+  world.update(dt);
+  if (world.impact > .6 && now - lastClack > 26){ Snd.clack(Math.min(1, world.impact / 14), mode === 'cup' && cupState === 'down'); lastClack = now; }
+  if (world.impact > 4 && now - lastBuzz > 70){ buzz(world.impact > 9 ? 14 : 7); lastBuzz = now; }
+  world.impact = 0;
+  if (!arena.classList.contains('covered')) render();
+  if (world.settled && shakeT < 0){ running = false; render(); settled(); return; }
+  requestAnimationFrame(frame);
+}
+function busy(on){ $('#shake').disabled = on; $('#open').disabled = on; $$('#cnt .chip, #mode button').forEach(function(b){ b.disabled = on; }); }
+
+function shake(src){
+  if (shakeT >= 0 || (running && mode === 'open')) return;
+  Snd.unlock(); configure();
+  $('#sum').hidden = true;
+  if (mode === 'cup'){ setCup('down'); world.wake(); world.kick(5); shakeT = 0; shakeSrc = src; lastStrong = performance.now(); busy(true); }
+  else { world.throwOpen(); busy(true); }
+  if (reduce){ if (shakeT >= 0) endShake(); var g = 0; while (!world.update(1 / 20) && g++ < 400); render(); settled(); return; }
+  start();
+}
+function endShake(){
+  shakeT = -1; world.acc = [0, 0, 0];
+  world.dice.forEach(function(d){ d.v[2] -= 2.5; });
+  cupi.style.transition = 'transform .12s ease-out'; cupi.style.transform = 'translateY(5px)';
+  setTimeout(function(){ cupi.style.transform = ''; setTimeout(function(){ cupi.style.transition = ''; }, 140); }, 110);
+  Snd.thud(); buzz(35);
+}
+function settled(){
+  busy(false);
+  if (mode === 'open'){ showSum(); Snd.ok(); }
+  else if (cupState === 'open') showSum();
+  else toast('落定了，按住骰盅偷看', 1500);
+}
+
+/* ---------- cup ---------- */
+var hideTimer = 0;
+function setCup(s){
+  cupState = s; clearTimeout(hideTimer);
+  cup.classList.toggle('peek', s === 'peek'); cup.classList.toggle('open', s === 'open'); cup.classList.toggle('gone', mode === 'open');
+  if (mode === 'open' || s !== 'down'){ arena.classList.remove('covered'); render(); }
+  else hideTimer = setTimeout(function(){ if (cupState === 'down' && mode === 'cup') arena.classList.add('covered'); }, 420);
+  $('#open').textContent = s === 'open' ? '蓋回去' : '開骰';
+  arena.setAttribute('aria-label', mode === 'open' || s !== 'down' ? '點數：' + world.values().join('、') : '骰子蓋在骰盅裡');
+}
 function peek(on){
-  if (state !== 'covered' || cup.classList.contains('shake')) return;
-  cup.classList.toggle('peek', on);
-  hint.textContent = on ? '' : '按住偷看';
-  if (on) buzz(12);
+  if (mode !== 'cup' || cupState === 'open' || shakeT >= 0) return;
+  setCup(on ? 'peek' : 'down'); if (on) buzz(10);
 }
 cup.addEventListener('pointerdown', function(e){ e.preventDefault(); try { cup.setPointerCapture(e.pointerId); } catch (x) {} peek(true); });
-['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(ev){ cup.addEventListener(ev, function(){ peek(false); }); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(ev){ cup.addEventListener(ev, function(){ if (cupState === 'peek') peek(false); }); });
 cup.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); peek(true); } });
 cup.addEventListener('keyup', function(e){ if (e.key === ' ' || e.key === 'Enter') peek(false); });
 cup.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
-paintCount(); roll(); setState('covered');
+/* ---------- summary ---------- */
+function showSum(){
+  var v = world.values(), c = [0,0,0,0,0,0,0], tot = 0; v.forEach(function(x){ c[x]++; tot += x; });
+  var best = 0, vals = [];
+  for (var f = 1; f <= 6; f++){ var k = c[f] + (mode === 'cup' && wild && f > 1 ? c[1] : 0); vals.push(k); if (k > best) best = k; }
+  $('#cells').innerHTML = vals.map(function(k, i){ return '<div class="cell' + (k === best && k > 0 ? ' hot' : '') + '">' + dieSVG(i + 1) + '<b><small>×</small>' + k + '</b></div>'; }).join('');
+  $('#sum-t').innerHTML = mode === 'open' ? '總點數<b>' + tot + '</b>' : '開骰結果';
+  $('#wild').hidden = mode === 'open';
+  $('#wild').setAttribute('aria-checked', wild ? 'true' : 'false');
+  var s = $('#sum'); s.hidden = false; s.style.animation = 'none'; void s.offsetWidth; s.style.animation = '';
+}
+$('#wild').addEventListener('click', function(){ wild = !wild; showSum(); Snd.tap(); });
+
+/* ---------- controls ---------- */
+function applyMode(){
+  $$('#mode button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.m === mode ? 'true' : 'false'); });
+  $('#acts').classList.toggle('one', mode === 'open');
+  $('#open').hidden = mode === 'open';
+  $('#shake').textContent = mode === 'open' ? '擲骰' : '搖骰';
+  configure(); world.place(); build(); $('#sum').hidden = true;
+  setCup(mode === 'open' ? 'open' : 'down');
+  if (mode === 'open') showSum();
+}
+$$('#mode button').forEach(function(b){ b.addEventListener('click', function(){ if (shakeT >= 0 || running) return; mode = b.dataset.m; store('no5-dice-mode', mode); applyMode(); Snd.tap(); }); });
+$$('#cnt .chip').forEach(function(c){
+  c.addEventListener('click', function(){
+    if (shakeT >= 0 || running) return;
+    n = +c.dataset.n; store('no5-dice-n', n);
+    $$('#cnt .chip').forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+    configure(); world.setCount(n); build(); $('#sum').hidden = true; setCup(mode === 'open' ? 'open' : 'down'); if (mode === 'open') showSum(); Snd.tap();
+  });
+});
+$('#shake').addEventListener('click', function(){ shake('button'); });
+$('#open').addEventListener('click', function(){
+  if (cupState === 'open'){ setCup('down'); $('#sum').hidden = true; Snd.tap(); return; }
+  setCup('open'); Snd.ok(); buzz(30);
+  if (world.settled) showSum();
+});
+var rz = 0;
+window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(build, 120); });
+
+/* ---------- shake the phone ---------- */
+(function(){
+  var btn = $('#motion'), on = false, seen = false, grav = null;
+  if (!('DeviceMotionEvent' in window) || !window.matchMedia('(pointer: coarse)').matches) return;
+  btn.hidden = false;
+  function onMotion(e){
+    var a = e.acceleration, x, y, z;
+    if (a && a.x != null){ x = a.x; y = a.y; z = a.z; }
+    else {
+      var g = e.accelerationIncludingGravity; if (!g || g.x == null) return;
+      if (!grav) grav = [g.x, g.y, g.z];
+      grav = [grav[0] * .9 + g.x * .1, grav[1] * .9 + g.y * .1, grav[2] * .9 + g.z * .1];
+      x = g.x - grav[0]; y = g.y - grav[1]; z = g.z - grav[2];
+    }
+    seen = true;
+    var m = Math.sqrt(x*x + y*y + z*z), now = performance.now();
+    if (mode === 'open'){ if (m > 15 && !running) shake('motion'); return; }
+    if (m > 6) lastStrong = now;
+    if (shakeT < 0 && m > 11 && cupState !== 'open' && !running) shake('motion');
+    if (shakeT >= 0 && shakeSrc === 'motion'){
+      var k = 46, cl = function(v){ return Math.max(-1300, Math.min(1300, v)); };
+      world.acc = [cl(-x * k), cl(-y * k), cl(-z * k)];
+    }
+  }
+  function label(t){ btn.querySelector('span').textContent = t; }
+  function enable(){
+    window.addEventListener('devicemotion', onMotion);
+    on = true; btn.setAttribute('aria-pressed', 'true'); label('搖手機搖骰：開');
+    toast('拿著手機搖一搖，停下來骰子就會落定', 2400);
+    setTimeout(function(){ if (on && !seen) toast('這支裝置抓不到動作感應', 2200); }, 2600);
+  }
+  btn.addEventListener('click', function(){
+    if (on){ window.removeEventListener('devicemotion', onMotion); on = false; btn.setAttribute('aria-pressed', 'false'); label('搖手機搖骰'); return; }
+    var D = window.DeviceMotionEvent;
+    if (D && typeof D.requestPermission === 'function'){
+      D.requestPermission().then(function(r){ if (r === 'granted') enable(); else toast('沒有取得動作感應權限'); }).catch(function(){ toast('沒有取得動作感應權限'); });
+    } else enable();
+  });
+})();
+
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && (!world.settled || shakeT >= 0)) start(); });
+$$('#cnt .chip').forEach(function(x){ x.setAttribute('aria-pressed', +x.dataset.n === n ? 'true' : 'false'); });
+world.setCount(n);
+applyMode();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCup);
+window.__dice = { world: world, render: render, frame: function(ms){ var t = last + ms; frame(t); }, get running(){ return running; } };
 
 </script>
 </body>
