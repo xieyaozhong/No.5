@@ -50,7 +50,8 @@
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;
   --latin:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
   --script:"Pinyon Script","Snell Roundhand","Apple Chancery","URW Chancery L",cursive;
-  --gold-grad:linear-gradient(105deg,#b08a52 0%,#efd9a8 42%,#d2b277 62%,#c49478 100%);
+  --gold-grad:linear-gradient(100deg,#a47c44 0%,#f7e6bb 34%,#dcb874 52%,#ad8443 74%,#efd49e 100%);
+  --halo:rgba(238,198,124,.5); --halo-s:rgba(238,198,124,.22);
   --ease:cubic-bezier(.22,.61,.36,1);
   --hdr:68px;
 }
@@ -510,6 +511,89 @@ p,li,.lead{text-wrap:pretty}
   .c-grid .card .row .btn{padding:0 18px}
   .c-grid .col{display:contents}
 }
+/* ---------- glow layer: warm LED-strip light, backlit gold, metallic sheen ---------- */
+.g{background:var(--gold-grad);background-size:140% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(238,198,124,.26))}
+.h1 .g{filter:drop-shadow(0 0 26px rgba(238,198,124,.38)) drop-shadow(0 4px 30px rgba(0,0,0,.4))}
+.h2{text-shadow:0 0 34px rgba(238,198,124,.10)}
+
+/* buttons: pill, metallic, lit */
+.btn{border-radius:999px;position:relative;isolation:isolate;transition:background-position .6s var(--ease),box-shadow .4s var(--ease),border-color .35s,color .35s,transform .35s var(--ease)}
+.btn-gold{background:var(--gold-grad);background-size:200% 100%;background-position:0 0;color:#1a1309;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.6),inset 0 -1px 0 rgba(96,64,22,.35),0 10px 28px -10px rgba(226,182,104,.6),0 0 26px -6px rgba(238,198,124,.42)}
+.btn-gold::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 32%,rgba(255,252,240,.6) 48%,transparent 62%);transform:translateX(-130%);transition:transform 1s var(--ease)}
+.btn-gold:hover{background:var(--gold-grad);background-size:200% 100%;background-position:100% 0;transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.7),inset 0 -1px 0 rgba(96,64,22,.35),0 14px 34px -10px rgba(226,182,104,.75),0 0 36px -4px rgba(238,198,124,.55)}
+.btn-gold:hover::after{transform:translateX(130%)}
+.hero .trio .t1::after,.hdr-cta::after{animation:sheen 6s 1.6s var(--ease) infinite}
+@keyframes sheen{0%{transform:translateX(-130%)}22%,100%{transform:translateX(130%)}}
+.btn-ghost{border-color:rgba(214,178,112,.46);box-shadow:inset 0 0 18px -10px rgba(238,198,124,.5)}
+.btn-ghost:hover{border-color:var(--gold);color:#f3dfb4;box-shadow:inset 0 0 20px -8px rgba(238,198,124,.55),0 0 22px -8px rgba(238,198,124,.5)}
+
+/* LED-strip rules: bright at the start, fading out */
+.sec-head{position:relative;border-bottom:0}
+.sec-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(246,216,156,.95),rgba(238,198,124,.45) 38%,rgba(238,198,124,0) 100%);box-shadow:0 0 12px 0 rgba(238,198,124,.38)}
+.sec-head.nb::after{display:none}
+.hero-meta{border-top:0;position:relative}
+.hero-meta::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(246,216,156,.9),rgba(238,198,124,.3) 45%,transparent);box-shadow:0 0 10px rgba(238,198,124,.35)}
+.tab[aria-selected="true"]::after{background:linear-gradient(90deg,#c99d5a,#f6e2b2,#c99d5a);box-shadow:0 0 12px 1px rgba(238,198,124,.65)}
+.tab[aria-selected="true"]{text-shadow:0 0 18px rgba(238,198,124,.35)}
+
+/* lit card edges: a light strip on the top edge, warm wash inside */
+.card,.feat{position:relative;background:linear-gradient(180deg,rgba(238,198,124,.055),rgba(238,198,124,0) 42%),rgba(20,17,13,.55);box-shadow:inset 0 1px 0 rgba(246,216,156,.14),0 34px 70px -46px rgba(0,0,0,.95)}
+.card::after,.feat::after{content:"";position:absolute;left:14%;right:14%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(248,222,166,.95),transparent);box-shadow:0 0 14px 1px rgba(238,198,124,.55);pointer-events:none}
+.feat.xmas{background:radial-gradient(110% 80% at 100% 0%,rgba(150,30,40,.2),transparent 60%),linear-gradient(180deg,rgba(238,198,124,.04),transparent 40%),rgba(20,15,13,.6)}
+.feat.xmas::after{background:linear-gradient(90deg,transparent,rgba(255,170,150,.95),transparent);box-shadow:0 0 16px 1px rgba(214,70,74,.6)}
+.feat.xmas .badge{box-shadow:0 0 18px -4px rgba(214,70,74,.7)}
+.badge{box-shadow:0 0 16px -6px rgba(238,198,124,.6)}
+
+/* price list: a lit menu board */
+.p-grid{box-shadow:0 0 0 1px rgba(238,198,124,.08),0 0 60px -18px rgba(238,198,124,.22),inset 0 0 70px -30px rgba(238,198,124,.14)}
+.p-grid::after{content:"";position:absolute;left:10%;right:10%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(248,222,166,.95),transparent);box-shadow:0 0 16px 1px rgba(238,198,124,.6);pointer-events:none}
+.p-card h3::after{background:linear-gradient(90deg,#f3dba8,rgba(238,198,124,.2));box-shadow:0 0 8px rgba(238,198,124,.6)}
+.tier b,.pr-row b:not(.zh),.v-fl,.room-no:not(.zh),.addr .fl,.step .n{background:var(--gold-grad);background-size:160% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(238,198,124,.32))}
+.tier b i{-webkit-text-fill-color:currentColor;color:var(--gold)}
+.pr-row b small{-webkit-text-fill-color:var(--muted)}
+.pr-row b.zh{color:#f0d49c;text-shadow:0 0 14px rgba(238,198,124,.4)}
+.v-fl{filter:drop-shadow(0 0 18px rgba(238,198,124,.45))}
+.phone{text-shadow:0 0 28px rgba(238,198,124,.22)}
+.idv{text-shadow:0 0 20px rgba(238,198,124,.18)}
+
+/* business card: glowing edge, light pool behind, slow sheen across */
+.biz-wrap{position:relative;isolation:isolate}
+.biz-wrap::before{content:"";position:absolute;inset:-8% 0;z-index:-1;background:radial-gradient(closest-side,rgba(238,198,124,.22),transparent);filter:blur(24px)}
+.biz{box-shadow:inset 0 0 0 5px #0c0a08,inset 0 0 0 6px rgba(238,198,124,.55),0 0 0 1px rgba(0,0,0,.6),0 0 46px -10px rgba(238,198,124,.42),0 50px 90px -34px rgba(0,0,0,.95);overflow:hidden}
+.biz::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,240,206,.16) 47%,rgba(255,240,206,.04) 52%,transparent 58%);background-size:260% 100%;background-position:130% 0;animation:bizsheen 7.5s 1s ease-in-out infinite}
+@keyframes bizsheen{0%,50%{background-position:130% 0}100%{background-position:-30% 0}}
+.biz-name{text-shadow:0 0 22px rgba(238,198,124,.35)}
+.biz-tel{text-shadow:0 0 14px rgba(238,198,124,.5)}
+.biz .cn{filter:drop-shadow(0 0 4px rgba(238,198,124,.55))}
+
+/* icons, monogram, small lights */
+.pillar .ic{width:48px;height:48px;border-radius:50%;border:1px solid rgba(238,198,124,.42);font-size:20px;flex:none;box-shadow:0 0 18px -4px rgba(238,198,124,.42),inset 0 0 12px -4px rgba(238,198,124,.4)}
+.pillar .ic svg{filter:drop-shadow(0 0 6px rgba(238,198,124,.7))}
+.brand img,.ftr img,.gate-box img{filter:drop-shadow(0 0 14px rgba(238,198,124,.35))}
+.hero-promo{border-radius:999px;box-shadow:0 0 22px -8px rgba(238,198,124,.55),inset 0 0 14px -8px rgba(238,198,124,.5)}
+.rail button,.xm-thumbs button,.room-img,.venue-img{transition:box-shadow .5s var(--ease),outline-color .3s}
+.rail button:hover,.xm-thumbs button:hover,.room:hover .room-img,.venue:hover .venue-img{box-shadow:0 0 0 1px rgba(238,198,124,.55),0 0 34px -8px rgba(238,198,124,.5)}
+.room .cnt{border-radius:999px}
+.rail-nav button,.lb-x,.lb-nav button{border-radius:50%;box-shadow:inset 0 0 14px -8px rgba(238,198,124,.6)}
+.chips span+span::before{box-shadow:0 0 6px rgba(238,198,124,.8)}
+.warn{border-image:linear-gradient(90deg,transparent,rgba(238,198,124,.7),transparent) 1;box-shadow:0 -10px 24px -22px rgba(238,198,124,.6),0 10px 24px -22px rgba(238,198,124,.6)}
+
+/* ambient light pools, like the 4F warm strips */
+#jin{background:radial-gradient(48% 55% at 26% 46%,rgba(214,168,96,.09),transparent 72%)}
+.price{background:radial-gradient(60% 55% at 50% 58%,rgba(214,168,96,.07),transparent 72%),var(--bg2)}
+.contact{background:radial-gradient(70% 40% at 50% 0%,rgba(214,168,96,.1),transparent 70%),var(--bg)}
+.events{background:radial-gradient(50% 40% at 85% 12%,rgba(150,30,40,.08),transparent 70%),var(--bg2)}
+
+/* mobile bar */
+.mbar .mb{border-radius:14px;box-shadow:inset 0 0 16px -10px rgba(238,198,124,.6)}
+.mbar .mb.gold{background:var(--gold-grad);background-size:180% 100%;box-shadow:inset 0 1px 0 rgba(255,244,214,.6),0 8px 24px -8px rgba(226,182,104,.65),0 0 22px -6px rgba(238,198,124,.5)}
+
+/* a gentle "lights coming on" reveal */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
@@ -631,7 +715,7 @@ p,li,.lead{text-wrap:pretty}
     <div class="wrap">
       <div class="jin-grid">
         <div class="jin-txt rv">
-          <h2 class="h2">你好，我是阿金。</h2>
+          <h2 class="h2">你好，我是<span class="g">阿金</span>。</h2>
           <p class="body">五號商務會所與集合商務會所的<b>經理幹部</b>。同一棟大樓、兩種風格：10 樓霓光派對，4 樓奢雅微醺。想怎麼喝、跟誰喝，告訴我就好。</p>
           <p class="body">訂包廂、排時段、安排酒水，交給阿金。你只要準時到，盡興喝。</p>
           <ul class="svc">
@@ -675,7 +759,7 @@ p,li,.lead{text-wrap:pretty}
   <section class="sec venues" id="venues">
     <div class="wrap">
       <div class="sec-head rv">
-        <h2 class="h2">兩種風格，一個地址</h2>
+        <h2 class="h2">兩種風格，<span class="g">一個地址</span></h2>
         <p class="lead">同在寧夏路 79 號。想熱鬧就上 10 樓，想微醺就到 4 樓，兩邊都找阿金。</p>
       </div>
       <div class="v-grid">
@@ -766,7 +850,7 @@ p,li,.lead{text-wrap:pretty}
   <section class="sec price" id="price">
     <div class="wrap">
       <div class="sec-head rv">
-        <h2 class="h2">價目一覽</h2>
+        <h2 class="h2">價目<span class="g">一覽</span></h2>
         <p class="lead">以下為參考價格。詳細可至現場由阿金或特助阿駿為您介紹。</p>
       </div>
       <div class="p-grid">
@@ -858,7 +942,7 @@ p,li,.lead{text-wrap:pretty}
   <section class="sec" id="booking">
     <div class="wrap">
       <div class="sec-head nb rv">
-        <h2 class="h2">找阿金訂包廂，三步完成</h2>
+        <h2 class="h2">找阿金訂包廂，<span class="g">三步完成</span></h2>
       </div>
       <div class="steps">
         <div class="step rv"><span class="n">01</span><div><h3>加 LINE 或來電</h3><p>加阿金<span class="nw">工作 LINE gwagwa0426</span>、<span class="nw">官方 LINE @no.5_jin，</span>或撥打 <span class="nw">0966-569693</span>。也可聯繫特助阿駿：</p><div class="jun-btns l">
@@ -875,7 +959,7 @@ p,li,.lead{text-wrap:pretty}
   <section class="sec contact" id="contact">
     <div class="wrap">
       <div class="sec-head rv">
-        <h2 class="h2">今晚，就差你來開場</h2>
+        <h2 class="h2">今晚，<span class="g">就差你來開場</span></h2>
       </div>
 
       <div class="c-grid">
