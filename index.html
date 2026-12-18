@@ -145,7 +145,7 @@ svg.f{fill:currentColor;stroke:none}
 .slide.on img{animation:kb 9s linear both}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.02)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,10,9,.62) 0%,rgba(11,10,9,.22) 24%,rgba(11,10,9,.6) 50%,rgba(11,10,9,.95) 78%,var(--bg) 100%)}
-.hero-in{width:100%;padding:0 0 max(96px,calc(70px + env(safe-area-inset-bottom)))}
+.hero-in{width:100%;padding:calc(var(--hdr) + 26px) 0 max(96px,calc(70px + env(safe-area-inset-bottom)))}
 .hero .eyebrow{margin-bottom:20px;text-shadow:0 2px 14px rgba(0,0,0,.9)}
 .h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,10.6vw,88px);line-height:1.28;letter-spacing:.06em;color:var(--cream);text-shadow:0 4px 40px rgba(0,0,0,.45);position:relative}
 .h1 span.l{display:block;white-space:nowrap}
@@ -325,6 +325,24 @@ svg.f{fill:currentColor;stroke:none}
 .gift p{font-family:var(--serif);font-size:18px;letter-spacing:.16em;color:var(--text)}
 .gift p b{font-weight:700;color:var(--gold)}
 .fine{font-size:12px;color:var(--dim);letter-spacing:.14em;margin-top:14px}
+.feat + .feat{margin-top:22px}
+/* christmas special */
+.feat.xmas{border-color:rgba(200,64,70,.34);background:radial-gradient(120% 90% at 100% 0%,rgba(168,34,44,.16),transparent 60%),var(--card)}
+.feat.xmas .badge{background:linear-gradient(105deg,#7c1520,#c43a44 60%,#d9675d);color:#fbeee6}
+.days .wk{font-family:var(--sans);font-size:13px;letter-spacing:.2em;color:var(--muted);margin-left:8px;white-space:nowrap}
+@media (max-width:759px){.feat.xmas .days{gap:14px;font-size:20px;letter-spacing:.12em}.feat.xmas .days .wk{font-size:12px;letter-spacing:.12em;margin-left:6px}.feat-cta .btn{flex:1 1 auto;justify-content:center}.feat.xmas h3 small{letter-spacing:.3em}}
+.xm-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;max-width:330px}
+.xm-thumbs button{display:block;border:1px solid var(--line);overflow:hidden;background:var(--bg2);transition:border-color .3s}
+.xm-thumbs button:hover{border-color:var(--gold)}
+.xm-thumbs img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .6s var(--ease)}
+.xm-thumbs button:hover img{transform:scale(1.04)}
+.feat-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-promo{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:8px 14px 8px 12px;border:1px solid rgba(216,185,130,.42);border-radius:999px;background:rgba(11,10,9,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12.5px;letter-spacing:.14em;color:var(--cream);transition:border-color .3s,background .3s}
+.hero-promo:hover{border-color:var(--gold);background:rgba(11,10,9,.72)}
+.hero-promo b{font-family:var(--latin);font-weight:600;color:var(--gold);letter-spacing:.06em}
+.hero-promo i{width:7px;height:7px;border-radius:50%;background:#d84a52;box-shadow:0 0 0 0 rgba(216,74,82,.6);animation:ping 2.2s ease-out infinite;flex:none}
+.hero-promo .i{width:14px;height:14px;color:var(--gold)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(216,74,82,.55)}80%,100%{box-shadow:0 0 0 9px rgba(216,74,82,0)}}
 .rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:clamp(70px,9vw,110px) 0 26px}
 .rail-head h3{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:.16em;color:var(--cream);margin-top:12px}
 .rail-nav{display:none;gap:10px}
@@ -554,6 +572,7 @@ svg.f{fill:currentColor;stroke:none}
     <div class="hero-in">
       <div class="wrap">
         <div>
+          <a class="hero-promo" href="#xmas" data-until="2026-12-26T00:00:00+08:00"><i></i><span><b>12/24–12/25</b> 聖誕限定・紅色聖誕禮服</span><svg class="i"><use href="#i-right"/></svg></a>
           <p class="eyebrow">Manager · Jin</p>
           <h1 class="h1"><span class="l">今晚的局，</span><span class="l"><span class="g">交給阿金</span>。</span></h1>
           <span class="h1-sig sig" aria-hidden="true">Jin</span>
@@ -780,8 +799,27 @@ svg.f{fill:currentColor;stroke:none}
         <h2 class="h2">近期活動</h2>
       </div>
 
+      <article class="feat xmas rv" id="xmas" data-until="2026-12-26T00:00:00+08:00">
+        <button class="feat-img" type="button" data-g="xmas" data-i="0" aria-label="查看聖誕限定海報"><img src="assets/img/xmas-01-m.webp" alt="五號 × 集合 聖誕限定 紅色聖誕禮服 海報" loading="lazy" width="560" height="995"></button>
+        <div class="feat-b">
+          <span class="badge"><svg class="i f"><use href="#i-star"/></svg>五號 × 集合 · 聖誕限定</span>
+          <h3>紅色聖誕禮服<small>CHRISTMAS SPECIAL</small></h3>
+          <div class="days">12/24<span class="wk">週四</span><i></i>12/25<span class="wk">週五</span></div>
+          <div class="xm-thumbs">
+            <button type="button" data-g="xmas" data-i="1" aria-label="查看聖誕海報 2"><img src="assets/img/xmas-02-m.webp" alt="聖誕限定海報 2" loading="lazy" width="315" height="560"></button>
+            <button type="button" data-g="xmas" data-i="2" aria-label="查看聖誕海報 3"><img src="assets/img/xmas-03-m.webp" alt="聖誕限定海報 3" loading="lazy" width="315" height="560"></button>
+            <button type="button" data-g="xmas" data-i="3" aria-label="查看聖誕海報 4"><img src="assets/img/xmas-04-m.webp" alt="聖誕限定海報 4" loading="lazy" width="315" height="560"></button>
+          </div>
+          <div class="feat-cta">
+            <a class="btn btn-gold" href="https://line.me/ti/p/vgmJEgPkr8" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg>找阿金訂聖誕包廂</a>
+            <a class="btn btn-ghost" href="https://lin.ee/o1Zyps0" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg>官方 LINE</a>
+          </div>
+          <p class="fine">＊活動內容與期間以店家最新公告為準。</p>
+        </div>
+      </article>
+
       <article class="feat rv">
-        <button class="feat-img" type="button" data-g="posters" data-i="8" aria-label="查看啤酒狂歡日海報"><img src="assets/img/poster-09-m.webp?v=3" alt="集合會所 啤酒狂歡日 海報" loading="lazy" width="560" height="995"></button>
+        <button class="feat-img" type="button" data-g="posters" data-pi="poster-09-l" data-i="0" aria-label="查看啤酒狂歡日海報"><img src="assets/img/poster-09-m.webp?v=3" alt="集合會所 啤酒狂歡日 海報" loading="lazy" width="560" height="995"></button>
         <div class="feat-b">
           <span class="badge"><svg class="i f"><use href="#i-star"/></svg>集合商務會所 · 4F</span>
           <h3>啤酒狂歡日<small>BEER DAY</small></h3>
@@ -939,14 +977,23 @@ svg.f{fill:currentColor;stroke:none}
     'n5-108':  {t:N5 + 'ROOM 108', p:['n5-108-a-l','n5-108-b-l']},
     'n5-vip':  {t:N5 + '主題包廂', p:['n5-vip-l']},
     'hub':     {t:HUB, p:['hub-room-b-l','hub-room-long-l','hub-entrance-l','hub-room-a-l','hub-corridor-l','hub-detail-l','hub-corridor-b-l','hub-glimpse-l','hub-entrance-b-l']},
-    'posters': {t:'主視覺海報', p:[]}
+    'posters': {t:'主視覺海報', p:[]},
+    'xmas':    {t:'聖誕限定・紅色聖誕禮服', p:['xmas-01-l','xmas-02-l','xmas-03-l','xmas-04-l']}
   };
   var PV = '?v=3'; /* poster revision: contact line updated to 阿金 */
-  for (var i = 1; i <= 15; i++) G.posters.p.push('poster-' + (i < 10 ? '0' : '') + i + '-l');
+  var XMAS_UNTIL = Date.parse('2026-12-26T00:00:00+08:00'), xmasOn = Date.now() < XMAS_UNTIL;
+  var regular = [];
+  for (var i = 1; i <= 15; i++) regular.push('poster-' + (i < 10 ? '0' : '') + i + '-l');
+  /* christmas posters lead the rail while the event is on, then drop to the end */
+  G.posters.p = xmasOn ? G.xmas.p.concat(regular) : regular.concat(G.xmas.p);
 
   var $ = function(s, r){ return (r || document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var root = document.documentElement;
+
+  /* time-limited promos disappear by themselves once the event is over */
+  $$('[data-until]').forEach(function(el){ if (Date.now() >= Date.parse(el.getAttribute('data-until'))) el.parentNode.removeChild(el); });
+  $$('[data-pi]').forEach(function(b){ b.setAttribute('data-i', G.posters.p.indexOf(b.getAttribute('data-pi'))); });
 
   /* age gate */
   var gateYes = $('#gate-yes');
@@ -1033,7 +1080,7 @@ svg.f{fill:currentColor;stroke:none}
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('data-g', 'posters'); b.setAttribute('data-i', i);
     b.setAttribute('aria-label', '查看海報 ' + (i + 1));
-    b.innerHTML = '<img src="' + IMG + p.replace(/-l$/, '-m') + '.webp' + PV + '" alt="五號 × 集合 主視覺海報 ' + (i + 1) + '" loading="lazy" width="560" height="995">';
+    b.innerHTML = '<img src="' + IMG + p.replace(/-l$/, '-m') + '.webp' + PV + '" alt="' + (p.indexOf('xmas') === 0 ? '聖誕限定 紅色聖誕禮服 海報' : '五號 × 集合 主視覺海報 ' + (i + 1)) + '" loading="lazy" width="560" height="995">';
     rail.appendChild(b);
   });
   $$('[data-rail]').forEach(function(b){
